@@ -28,3 +28,5 @@
 !/MapSizeChecks.lean
 !/Perimeter.lean
 !/PerimeterChecks.lean
+!/Reversal.lean
+!/ReversalChecks.lean

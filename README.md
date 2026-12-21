@@ -1,6 +1,8 @@
 # Entropy of quantum surfaces in Lean 4
 
-The current checkpoint, `stage-5`, adds [Perimeter](Perimeter.lean) and [ten typed examples](PerimeterChecks.lean). The new proofs cover the fixed-depth sign once the expansion is established, positivity of the kernel correction, the comparison at the equality of powers and several implications of the simultaneous and exact-count arguments. The [scope record](LEAN_PROGRESS.md) states which hypotheses still require mathematical proofs outside Lean.
+The current checkpoint, `stage-6`, adds [Reversal](Reversal.lean) and [eleven typed applications](ReversalChecks.lean). The [scope register](LEAN_PROGRESS.md) covers the infinite-kernel comparison, the Gamma-function bound at the threshold, the two-sided bias cancellation and the weighted identity used to locate the first positive step in the fourth paper draft. The analytic expansions, probabilistic inputs and identification of the first positive coefficient are written proofs.
+
+The preceding checkpoint, `stage-5`, adds [Perimeter](Perimeter.lean) and [ten typed examples](PerimeterChecks.lean). The new proofs cover the fixed-depth sign once the expansion is established, positivity of the kernel correction, the comparison at the equality of powers and several implications of the simultaneous and exact-count arguments. The [scope record](LEAN_PROGRESS.md) states which hypotheses still require mathematical proofs outside Lean.
 
 The preceding checkpoint, `stage-4`, adds [MapSize](MapSize.lean) and [13 typed examples](MapSizeChecks.lean). It checks parts of the second disk and planar-map draft, including the passage from comparisons at fixed ratios to adjacent increments, and a criterion for infinitely many decreases at exact vertex counts. See the [theorem-by-theorem record](LEAN_PROGRESS.md) for the required probabilistic estimates. The two full scaling theorems remain written mathematics.
 

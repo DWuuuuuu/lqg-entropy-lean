@@ -1,5 +1,13 @@
 # Open problems and formalization queue
 
+## Stage 6 · 21 December 2026
+
+The first question of Stage 5 now has an implicit location in the fourth draft, Theorem 14.1. The following questions remain.
+
+1. Use Proposition 14.5 to bound the first zero numerically with rigorous tail errors. Is it simple and unique? A simple first zero alone does not rule out later changes.
+2. Determine the next signed term in the mixed estimator at the threshold and the effect of computing both entropies on one map on its variance. The earlier singleton question below the threshold and the exact-count question remain open.
+3. Formalize the quadrature error and the continuum eigenprofile. The new weighted comparison does not provide either of these inputs. Next connect the time-zero harmonic pair to the invariant series formula and formalize the positive-power change at the coalescing pole.
+
 ## Stage 5 · 21 December 2026
 
 The fixed-depth question from Stage 4 now has a written solution for grouped addresses. The new formal statements check selected implications. The analytic estimates still need independent scrutiny.

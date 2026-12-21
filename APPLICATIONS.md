@@ -1,5 +1,10 @@
 # Applications of the checked results
 
+## Stage 6 · 21 December 2026
+
+- **Leading bias cancellation, Corollary 13.8.** With the same map and depth, count stopped addresses both ways. Weight the grouped value by the ratio of the singleton coefficient to the grouping loss. The leading terms cancel for every fixed positive depth. This gains one power of the logarithm in the mean error. The [typed application](ReversalChecks.lean) uses the Gamma bound and a common remainder envelope. It gives no variance claim.
+- **Where to compare two perimeters, Proposition 14.5.** A weighted average of one-split observations at different sizes specifies the coefficient used in the first-positive-depth test. The growing solution must be subtracted before applying the invariant series. The joint summability proof in [Reversal](Reversal.lean) removes the need to assume convergence of a signed double series separately. Quantitative evaluation requires bounds on the input means and the tail of the series.
+
 ## Stage 5 · 21 December 2026
 
 - The written fixed-depth law predicts opposite directions of approach to the disk mean on the two sides of 24/7. A convergence statement alone cannot give an adjacent comparison. The Lean result `fixed_bracket` requires the additional scaled difference limit.

@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 # (named theorems, definitions, typed examples)
 COUNTS = {
+    "Reversal": (16, 0, 0), "ReversalChecks": (0, 0, 11),
     "Perimeter": (12, 0, 0), "PerimeterChecks": (0, 0, 10),
     "MapSize": (17, 0, 0), "MapSizeChecks": (0, 0, 13),
     "Exploration": (10, 0, 0), "ExplorationChecks": (0, 0, 8),

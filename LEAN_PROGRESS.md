@@ -1,5 +1,24 @@
 # Lean progress
 
+## Stage 6 · 21 December 2026
+
+Target the fourth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*, TeX SHA-256 `4f2c6312f573e28e4b7596c5e64b9f09122fb1a24928191a85f360134289f2f1`. The [report](verification.txt) has SHA-256 `abbfa3334aea844b3851a5a472b28a26b366e36dd377ff55e3ec300535457ed7`. The preceding third edition is pinned by Stage 5. These discrete perimeter arguments have no matching statement in the earlier thesis or its SLE welding paper.
+
+[Reversal](Reversal.lean) adds 16 named proofs and [ReversalChecks](ReversalChecks.lean) adds 11 typed applications. In total there are 156 theorems, 14 definitions, one structure, 100 examples and 20 replayed modules. Both fresh and workspace builds gave the same report. The axiom audit covered 171 named declarations with the existing allowance of `propext`, `Classical.choice` and `Quot.sound`.
+
+| Paper target | Declaration in Reversal | External input or limitation |
+|---|---|---|
+| Lemma 13.3 | `weighted_residual` proves the relative bound for a nonnegative matrix with summable rows on the indicated weights. It iterates a pointwise majorant and sends the geometric tail to zero. | Provide the exact and error row equations, a weight with contraction factor below one, membership of the error and the residual estimate. This strengthens the Stage 5 abstract order argument. |
+| Lemma 13.4 | `strict_gap` derives strict contraction and its lower bound. | Supply positivity, finiteness and the Fatou inequality. Stage 5 treats the subsequent scalar bound. |
+| Lemma 13.5 | `uniform_cancellation` gives the uniform remainder bound for the main rational factor, including the equal-endpoint ratio. `gamma_lower` and `gamma_endpoint` bound the explicit ratio in the paper. | Supply the integral for M(0), its upper comparison from W ≤ 1 and the uniform analytic remainders. |
+| Theorem 13.1 | `normalized_slope` derives the scaled slope from a nonvanishing leading coefficient, a positive scale with known limiting slope and two vanishing errors. | Need estimates for both the value and the scaled forward difference. The theorem allows a separate error sequence. |
+| Corollary 13.7 | `opposite_brackets` combines the threshold bound and Stage 5 comparisons under a common leading scale. | Requires the two signed expansions and the two slope limits. |
+| Corollary 13.8 | `mixed_bias` and `mixed_bound` cancel the leading term and propagate an error bound. | Apply separately to values and to scaled differences at fixed depth. Variance is outside the statement. |
+| Proposition 14.5 | `kernel_symmetry`, `invariant_weights`, `weighted_fubini`, `invariant_cancel`, `coefficient_test` establish the reversible weighting and extract the coefficient after subtracting the growing solution. | Use K = r T₀, μᵢ = ρᵢ/i. The input f of the last three theorems is the smaller remainder. Provide the harmonic sequences, their asymptotics, positivity, the remainder equation and single weighted summability. Lean derives absolute convergence of the double sum. |
+| Theorems 1.7 and 14.1 | `first_scale` and `below_window` deduce the leading scale and separation below the window from the location estimate. | The Mellin and saddle estimates, existence and order of the zero and the integer first-positive argument are outside Lean. |
+
+Checked existing Stage 5 declarations, the installed Mathlib revision `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`, and the documentation for [Gamma monotonicity](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.html) and [summation of nonnegative double series](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Real.html). Used `Real.Gamma_strictAntiOn_Ioc`, `Real.pi_lt_four`, `summable_prod_of_nonneg`, `Summable.tsum_comm`, `hasSum_le` and the geometric limit. Searched for Lean formalizations of CLE entropy, loop quadrangulation perimeter and the Mellin resolvent. No matching end-to-end proof was identified. Examples include one-state iteration, equality of the two tree parameters, both signs in the threshold bracket, a countable invariant kernel and log half-perimeter.
+
 ## Stage 5 · 21 December 2026
 
 The target is the third draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*, TeX SHA-256 `d456d19fbb841333727a08ad35ea745788750d08d4c9be6688cf59d148b12a52`. The [Lean report](verification.txt) has SHA-256 `d71502408d3aa01b61e23a030761581bd62b653dad3600830946aafed25372fd`. There is no counterpart of the fixed-depth sign comparison in the earlier thesis or welding paper. Stage 4 remains the record for the preceding edition.

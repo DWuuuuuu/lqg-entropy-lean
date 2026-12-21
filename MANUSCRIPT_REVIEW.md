@@ -1,5 +1,11 @@
 # Manuscript review
 
+## Stage 6 · 21 December 2026
+
+**S6.1 · Applied, third to fourth draft.** In 13.3 retain the constant by taking the large index limit at a fixed positive parameter. The signed residual and the weight for the positive inverse are now explicit. In 13.4 the lower-limit inequality gives a strict gap. In 13.5 the full rational factor retains the outer derivative. At equal powers the singleton correction is positive but smaller than the grouped loss. No change in the conclusions of 13.1 or 13.7. See [the exact formal coverage](LEAN_PROGRESS.md).
+
+**S6.2 · Added in the fourth draft.** Corollary 13.8 uses the common coefficient at the threshold to cancel the first bias. Section 14 uses the least depth where the ordinary grouped mean increases from p to p+1. The earlier fixed-depth error constants alone cannot locate this depth. The new argument controls the iteration and the analytic errors on circles of generation weights. Independent checking should focus on Lemmas 14.4 and 14.6 and the coefficient estimates at the coincident powers and at a possibly multiple zero. The original SLE manuscripts have no version of this size comparison.
+
 ## Stage 5 · 21 December 2026
 
 The third draft keeps Theorems 11.1, 12.1, 12.3 and Corollary 12.4. It spells out centering under pointing, inverse moments in the marked sum, the order of the two limits, and joint approximation at successive depths. Equation (12.5) is a weighted average at fixed boundary. It gives no pointwise limit at all exact vertex counts.

@@ -1,4 +1,4 @@
-PASS | 140 theorems, 15 definitions incl. structures, 89 examples, 18 modules replayed
+PASS | 156 theorems, 15 definitions incl. structures, 100 examples, 20 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
@@ -138,6 +138,22 @@ Axioms
 'Perimeter.contraction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perimeter.sign_of_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Perimeter.fixed_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.weighted_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.uniform_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.gamma_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.normalized_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.opposite_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.kernel_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.invariant_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.weighted_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.invariant_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.coefficient_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.first_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.below_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.mixed_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -174,6 +190,8 @@ replaying MapSize
 replaying MapSizeChecks
 replaying Perimeter
 replaying PerimeterChecks
+replaying Reversal
+replaying ReversalChecks
 replaying ReviewChecks
 replaying StageChecks
 replaying SurfaceChecks
@@ -594,6 +612,57 @@ Perimeter.fixed_bracket {h s : ℕ → ℝ} {H a c : ℝ} (ha : 0 < a) (hp : ∀
   (hs : Filter.Tendsto (fun n => ↑n * (h (n + 1) - h n) / (h n - H)) Filter.atTop (nhds (-a))) :
   (c < 0 → ∀ᶠ (n : ℕ) in Filter.atTop, h n < h (n + 1) ∧ h (n + 1) < H) ∧
     (0 < c → ∀ᶠ (n : ℕ) in Filter.atTop, H < h (n + 1) ∧ h (n + 1) < h n)
+Reversal.weighted_residual.{u_1} {ι : Type u_1} {K : ι → ι → ℝ} {f w e d : ι → ℝ} {q ε C : ℝ} (hq : 0 ≤ q) (h1 : q < 1)
+  (hε : 0 ≤ ε) (hC : 0 ≤ C) (hK : ∀ (i j : ι), 0 ≤ K i j) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hf : ∀ (i : ι), Summable fun j => K i j * f j) (hbound : ∀ (i : ι), ∑' (j : ι), K i j * f j ≤ q * f i)
+  (he : ∀ (i : ι), |e i| ≤ C * f i) (hd : ∀ (i : ι), |d i| ≤ ε)
+  (hs : ∀ (i : ι), HasSum (fun j => K i j * w j) (w i - 1)) (ht : ∀ (i : ι), HasSum (fun j => K i j * e j) (e i - d i))
+  (i : ι) : |e i| ≤ ε * w i
+Reversal.strict_gap {a b M u : ℝ} (ha : 0 < a) (hu : 0 < u) (hl : a + b * u ≤ M * u) : a / u ≤ M - b ∧ b < M
+Reversal.uniform_cancellation {b x J : ℝ} (hb : 0 ≤ b) (h : b ≤ 1 / 2) (hx : 0 ≤ x) (hJ : x ≤ J) (hu : J ≤ 1) :
+  have y := (1 - b * x) * (1 - b) / ((1 - b) * (1 - b * J)) - (1 + b * (J - x));
+  0 ≤ y ∧ y ≤ 2 * b ^ 2
+Reversal.gamma_lower {x : ℝ} (hx : 0 < x) (h1 : x < 1) : 1 < Real.Gamma x
+Reversal.gamma_endpoint : √Real.pi * 2 ^ (2 / 3) / ((1 + √3 / 2) * Real.Gamma (5 / 6) * Real.Gamma (2 / 3)) < 35 / 18
+Reversal.normalized_slope {h S E : ℕ → ℝ} {H a c : ℝ} (hh : ∀ (n : ℕ), h n = H + c * S n + E n) (hc : c ≠ 0)
+  (hp : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < S n) (hv : Filter.Tendsto (fun n => E n / S n) Filter.atTop (nhds 0))
+  (hs : Filter.Tendsto (fun n => ↑n * (S (n + 1) - S n) / S n) Filter.atTop (nhds (-a)))
+  (hd : Filter.Tendsto (fun n => ↑n * (E (n + 1) - E n) / S n) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => (h n - H) / S n) Filter.atTop (nhds c) ∧
+    Filter.Tendsto (fun n => ↑n * (h (n + 1) - h n) / (h n - H)) Filter.atTop (nhds (-a))
+Reversal.opposite_brackets {h g S : ℕ → ℝ} {H M c : ℝ} (hc : 0 < c) (hp : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < S n)
+  (hm : 0 < M) (hu : M ≤ √Real.pi * 2 ^ (2 / 3) / ((1 + √3 / 2) * Real.Gamma (5 / 6) * Real.Gamma (2 / 3)))
+  (he : Filter.Tendsto (fun n => (h n - H) / S n) Filter.atTop (nhds (c * (4 * (1 / 2) / (2 + 1 / 3) * M - 5 / 3))))
+  (ge : Filter.Tendsto (fun n => (g n - H) / S n) Filter.atTop (nhds (c * (4 * (1 / 2) / (2 + 1 / 3) * M))))
+  (hs : Filter.Tendsto (fun n => ↑n * (h (n + 1) - h n) / (h n - H)) Filter.atTop (nhds (-(1 / 3))))
+  (gs : Filter.Tendsto (fun n => ↑n * (g (n + 1) - g n) / (g n - H)) Filter.atTop (nhds (-(1 / 3)))) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, h n < h (n + 1) ∧ h (n + 1) < H ∧ H < g (n + 1) ∧ g (n + 1) < g n
+Reversal.kernel_symmetry {i j : ℝ} (hi : 0 < i) (hj : 0 < j) (a b : ℝ) :
+  a / i * (i / (i + j) * b) = b / j * (j / (j + i) * a)
+Reversal.invariant_weights.{u_1} {ι : Type u_1} {K : ι → ι → ℝ} {μ f : ι → ℝ}
+  (hs : ∀ (i j : ι), μ i * K i j = μ j * K j i) (hh : ∀ (i : ι), HasSum (fun j => K i j * f j) (f i)) (j : ι) :
+  HasSum (fun i => μ i * f i * K i j) (μ j * f j)
+Reversal.weighted_fubini.{u_1} {ι : Type u_1} {K : ι → ι → ℝ} {w f : ι → ℝ} (hn : ∀ (i j : ι), 0 ≤ w i * K i j)
+  (hw : ∀ (i : ι), 0 ≤ w i) (hi : ∀ (j : ι), HasSum (fun i => w i * K i j) (w j)) (hf : Summable fun i => w i * f i) :
+  Summable (Function.uncurry fun j i => w i * K i j * f j)
+Reversal.invariant_cancel.{u_1} {ι : Type u_1} {K : ι → ι → ℝ} {w f : ι → ℝ} (hn : ∀ (i j : ι), 0 ≤ w i * K i j)
+  (hw : ∀ (i : ι), 0 ≤ w i) (hi : ∀ (j : ι), HasSum (fun i => w i * K i j) (w j)) (hf : Summable fun i => w i * f i) :
+  HasSum (fun i => w i * (f i - ∑' (j : ι), K i j * f j)) 0
+Reversal.coefficient_test.{u_1} {ι : Type u_1} {K : ι → ι → ℝ} {w f u : ι → ℝ} {A c r v : ℝ}
+  (hn : ∀ (i j : ι), 0 ≤ w i * K i j) (hw : ∀ (i : ι), 0 ≤ w i) (hi : ∀ (j : ι), HasSum (fun i => w i * K i j) (w j))
+  (hf : Summable fun i => w i * f i) (hs : Summable w) (hp : 0 < ∑' (i : ι), w i) (hu : Summable fun i => w i * u i)
+  (he : ∀ (i : ι), f i - ∑' (j : ι), K i j * f j = u i - (A / c + v * r / (1 - r))) :
+  A / c = (∑' (i : ι), w i * u i) / ∑' (i : ι), w i - v * r / (1 - r)
+Reversal.first_scale {k X R : ℕ → ℝ} {C q y : ℝ} (hx : Filter.Tendsto X Filter.atTop Filter.atTop)
+  (hc : ∀ᶠ (i : ℕ) in Filter.atTop, |R i| ≤ C) (hk : ∀ᶠ (i : ℕ) in Filter.atTop, k i = 1 + q * X i + y * √(X i) + R i) :
+  Filter.Tendsto (fun i => k i / X i) Filter.atTop (nhds q)
+Reversal.below_window {k X : ℕ → ℝ} {q l : ℝ} (hq : q < l) (hx : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < X n)
+  (hk : Filter.Tendsto (fun n => k n / X n) Filter.atTop (nhds q)) :
+  ∃ d, 0 < d ∧ ∀ᶠ (n : ℕ) in Filter.atTop, k n < (l - d) * X n
+Reversal.mixed_bias {a : ℝ} (ha : 0 < a) (l t H e f : ℝ) :
+  l / a * (H + (l - a) * t + e) + (1 - l / a) * (H + l * t + f) = H + (l / a * e + (1 - l / a) * f)
+Reversal.mixed_bound {a l e f R : ℝ} (hl : 0 < l) (ha : l < a) (he : |e| ≤ R) (hf : |f| ≤ R) (t H : ℝ) :
+  |l / a * (H + (l - a) * t + e) + (1 - l / a) * (H + l * t + f) - H| ≤ R
 def SurfaceEntropy.entropy : (ℝ → ℝ) → ℝ :=
 fun B => Real.log (B 1) - deriv B 1 / B 1
 SurfaceEntropy.product {B C : ℝ → ℝ} (hb : 0 < B 1) (hc : 0 < C 1) (db : DifferentiableAt ℝ B 1)
@@ -670,12 +739,14 @@ dcc71f86af0d780757cc3dcf1da3e4ee7e7164c52e90550c6ae9fe038a32f818  ExplorationChe
 28781ea5f8d345df99753bdbbdde3fe8b23d1c318b99127c415d4d30eaac6f5d  MapSizeChecks.lean
 b32e29d8d6bdc930f3702450adcc1473ff5959c8289f7345bbcb9c0151a65730  Perimeter.lean
 78f37fb7bca05f4f510a4fcb2e2fe303c42f76f24d74c51828337a88d74cfac3  PerimeterChecks.lean
+61b7a1aa67ccb058e96914e55475e06a81827793e6796908e4cf7f9f6b23e92b  Reversal.lean
+2b2b97b62dfd626177f4b3ec97dc14dc2cdbdd9f279a6c5c214b14f2cba909bb  ReversalChecks.lean
 b804a1641c99c606d05a0ff582d1efc4d19b50ca5c3cf95aa9a28c57e47e7549  ReviewChecks.lean
 ed9af230959ebb7f9ee60d04aafd2a574ba2cf6cd9d8beb4c0272635eb17cd64  StageChecks.lean
 aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.lean
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-7f4c8bcab4bca21db34d0c52d950418b282e258d99bacd52f38cd24e5c0cac81  lakefile.toml
+d0ef82a23d9a107c1081dfdd2c2cf3265c31dcd104b844ab8a993324aa7497f7  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-cc8e1f69edd1f6a66a270fb829fb3df8fb4ba8d02d583e0721cae155eb465cad  verify.py
+1a0af6756abe8256fe6e64d9db13b6ea2b60fadda157c3792b14800423c64977  verify.py
