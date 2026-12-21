@@ -1,5 +1,13 @@
 # Applications of the checked results
 
+## Stage 3 · 21 December 2026
+
+- **Strict direction from identical marginals.** A backward affine representation of tagged area makes the conditional weight a strictly monotone function of log area. Subtract the primitive at two consecutive log areas. Identical marginals cancel its expectation and strict tangency fixes the sign. High value for the centered entropy question, short once the tagged law is established. The analytic comparison is checked by `stationary_gain` and `stationary_loss`.
+- **Monotonicity through a fixed depth.** The discrete model inherits any finite collection of strict limiting gaps by convergence of means. `fixed_window` proves this last implication. Perimeter and depth cannot be interchanged. The entropy of a vertex label on a fixed map is at most the log number of vertices. The proof of convergence of means uses a separate forest argument.
+- **Averaging over loop information.** A pathwise smooth conditional density can lose regularity in a mixture. Control the expected modulus of each weighted Fourier transform first. The tower and Fubini steps are checked. Quantitative smoothing, the conditional entropic central limit application and the generation prediction formula are still written arguments.
+
+The cascade and volume inputs are from [Chen, Curien and Maillard](https://arxiv.org/abs/1702.06916) and [Aïdékon, Da Silva and Hu](https://arxiv.org/abs/2402.04827). [Ang and Gwynne, Theorem 3.11](https://arxiv.org/pdf/2308.11835#page=15) identifies the first-generation lengths. Applications to the disk are separate from these known inputs.
+
 ## Stage 1 · 21 December 2026
 
 **A sharp dependence test.** For independent samples from a probability, weight by their distance and assign symmetric labels. The density ratio to the product of marginals is the normalized distance divided by the product of the two normalized mean distances. Integrating the triangle inequality gives the reciprocal-degree majorant. Both terms have mean one under the tilted pair. The log tangent at two gives the expected-log bound. Equality forces support on two points by saturation of the averaged triangle inequality. The reverse implication holds for every positive split of mass on the two points.

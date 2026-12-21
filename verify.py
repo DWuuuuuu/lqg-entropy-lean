@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 # (named theorems, definitions, typed examples)
 COUNTS = {
+    "Exploration": (10, 0, 0), "ExplorationChecks": (0, 0, 8),
     "LQGEntropy": (36, 9, 0), "TriangleRefinements": (11, 0, 0),
     "SurfaceEntropy": (9, 1, 0), "DistancePair": (15, 5, 0),
     "SurfaceChecks": (0, 0, 8),

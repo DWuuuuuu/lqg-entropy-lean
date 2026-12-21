@@ -1,5 +1,18 @@
 # Manuscript review
 
+## Stage 3 · 21 December 2026
+
+The disk article retains the three main numbers from the four-part revision. The map section is new. The earlier SLE paper and thesis do not provide these map or disk identifications. The [progress record](LEAN_PROGRESS.md) specifies the exact edition and formal scope.
+
+| ID | Compared locations | Finding | Remaining check |
+|---|---|---|---|
+| S3.1 | Earlier §8 Theorem 8.5 and current Theorem 8.5 | The earlier first-generation mixture gives absolute continuity. Smoothness after forgetting that generation needs an averaged estimate. The new argument counts jumps on a deterministic interval outside an early-hit event. | Verify stable-law identification, time tilt, independent child kernels and inversion in the written proof. |
+| S3.2 | Earlier Corollary 8.2 and current Theorem 9.1 | The limit of the mean alone gave no sign at finite depth. The new proof uses the tagged backward recursion and an integrable strict tangent gap. | Check the area weighting and tag law analytically. The comparison step is formal. |
+| S3.3 | New §10 | Coordinate convergence alone misses small cells. Bound their power sum and inverse volume before passing to entropy. The finite window conclusion takes the mean convergence as input. | Full discrete model external. An ordering for fixed resolution at consecutive perimeters is unsettled here. |
+| S3.4 | Earlier sampling corollary and current §11 | A conditional weak limit for finite depths does not imply relative entropy convergence. Apply the iid entropic central limit theorem to infinite continuations only. | Estimator and probability kernels remain external. |
+
+## Historical checks
+
 Stage 1, 21 December 2026. The four-part article is a research draft. Its elementary and probabilistic implications can be checked separately. There is no submitted edition of the four-part article in this review. The older thesis and companion SLE paper provide background on erasing boundary marks. They do not state the disk reconstruction or conditional mutual information limit.
 
 | ID | Location | Finding and action | Verification still needed |

@@ -1,4 +1,4 @@
-PASS | 101 theorems, 15 definitions incl. structures, 58 examples, 12 modules replayed
+PASS | 111 theorems, 15 definitions incl. structures, 66 examples, 14 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
@@ -54,6 +54,16 @@ Axioms
 'EntropyBridges.distance_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EntropyBridges.log_tangent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EntropyBridges.one_bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.frequency_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.band_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.strict_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.stationary_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.omitted_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.fixed_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.forget_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.stopped_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exploration.stationary_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LQGEntropy.shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LQGEntropy.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LQGEntropy.scale_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -128,6 +138,8 @@ replaying DiskReview
 replaying DistancePair
 replaying EntropyBridges
 replaying Examples
+replaying Exploration
+replaying ExplorationChecks
 replaying LQGEntropy
 replaying ReviewChecks
 replaying StageChecks
@@ -307,6 +319,41 @@ EntropyBridges.one_bit_bound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : Me
   (ha : MeasureTheory.Integrable a μ) (hb : MeasureTheory.Integrable b μ) (ma : ∫ (x : Ω), a x ∂μ = 1)
   (mb : ∫ (x : Ω), b x ∂μ = 1) (hp : ∀ᵐ (x : Ω) ∂μ, 0 < f x) (h : ∀ᵐ (x : Ω) ∂μ, f x ≤ a x + b x) :
   ∫ (x : Ω), Real.log (f x) ∂μ ≤ Real.log 2
+Exploration.frequency_integrability.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] (F : ℕ → Ω × ℝ → ℂ)
+  (hm : ∀ (j : ℕ), MeasureTheory.AEStronglyMeasurable (F j) (μ.prod MeasureTheory.volume))
+  (hs : ∀ (j : ℕ), ∀ᵐ (t : ℝ), MeasureTheory.Integrable (fun w => F j (w, t)) μ)
+  (ha : ∀ (j : ℕ), MeasureTheory.Integrable (fun t => ∫ (w : Ω), ‖F j (w, t)‖ ∂μ) MeasureTheory.volume) :
+  (∀ᵐ (w : Ω) ∂μ, ∀ (j : ℕ), MeasureTheory.Integrable (fun t => F j (w, t)) MeasureTheory.volume) ∧
+    ∀ (j : ℕ), MeasureTheory.Integrable (fun w => ∫ (t : ℝ), ‖F j (w, t)‖) μ
+Exploration.band_product.{u_2} {ι : Type u_2} (I : Finset ι) {z : ι → ℝ} {ρ : ℝ} (hz : ∀ i ∈ I, 0 ≤ z i)
+  (hu : ∀ i ∈ I, z i ≤ ρ) : ∏ i ∈ I, z i ≤ ρ ^ I.card
+Exploration.strict_tangent {G f : ℝ → ℝ} (hd : ∀ (t : ℝ), HasDerivAt G (f t) t) (hf : StrictAnti f) {x y : ℝ}
+  (hne : x ≠ y) : G y - G x < f x * (y - x)
+Exploration.stationary_gain.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X Y : Ω → ℝ} (hxy : ProbabilityTheory.IdentDistrib X Y μ μ)
+  (hne : ∀ᵐ (w : Ω) ∂μ, X w ≠ Y w) {G f : ℝ → ℝ} (hd : ∀ (t : ℝ), HasDerivAt G (f t) t) (hf : StrictAnti f)
+  (hg : MeasureTheory.Integrable (G ∘ X) μ) (hi : MeasureTheory.Integrable (fun w => f (X w) * (Y w - X w)) μ) :
+  0 < ∫ (w : Ω), f (X w) * (Y w - X w) ∂μ
+Exploration.two_blocks {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : (1 + (x + y))⁻¹ ^ 2 ≤ (1 + x)⁻¹ * (1 + y)⁻¹
+Exploration.omitted_cells.{u_2} {ι : Type u_2} (I : Finset ι) {z : ι → ℝ} {a : ℝ} (ha : 0 < a) (ha' : a < 1)
+  (hz : ∀ i ∈ I, 0 ≤ z i) : ∑ i ∈ I, z i * -Real.log (z i) ≤ (∑ i ∈ I, z i ^ (1 - a)) / a
+Exploration.fixed_window {b : ℕ → ℕ → ℝ} {B : ℕ → ℝ}
+  (hc : ∀ (k : ℕ), Filter.Tendsto (fun p => b p k) Filter.atTop (nhds (B k))) (hi : ∀ (k : ℕ), B k < B (k + 1))
+  (K : ℕ) : ∀ᶠ (p : ℕ) in Filter.atTop, ∀ k < K, b p k < b p (k + 1)
+Exploration.forget_generation.{u_2} {Ω' : Type u_2} {m₀ : MeasurableSpace Ω'} {ν : MeasureTheory.Measure Ω'}
+  [MeasureTheory.IsProbabilityMeasure ν] {m₁ m₂ : MeasurableSpace Ω'} (hs : m₁ ≤ m₂) (ht : m₂ ≤ m₀) (f : Ω' → ℂ) :
+  ∫ (w : Ω'), ‖ν[f | m₁] w‖ ∂ν ≤ ∫ (w : Ω'), ‖ν[f | m₂] w‖ ∂ν
+Exploration.stopped_counts.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {E : Set Ω} (he : MeasurableSet E) {N J : Ω → ℕ} {ρ : ℝ} (hr : 0 ≤ ρ)
+  (hu : ρ ≤ 1) (hc : ∀ w ∉ E, J w ≤ N w) (hn : MeasureTheory.Integrable (fun w => ρ ^ (2 * N w)) μ)
+  (hj : MeasureTheory.Integrable (fun w => ρ ^ (2 * J w)) μ) :
+  ∫ (w : Ω), ρ ^ (2 * N w) ∂μ ≤ μ.real E + ∫ (w : Ω), ρ ^ (2 * J w) ∂μ
+Exploration.stationary_loss.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {X Y : Ω → ℝ} (hxy : ProbabilityTheory.IdentDistrib X Y μ μ)
+  (hne : ∀ᵐ (w : Ω) ∂μ, X w ≠ Y w) {G f : ℝ → ℝ} (hd : ∀ (t : ℝ), HasDerivAt G (f t) t) (hf : StrictMono f)
+  (hg : MeasureTheory.Integrable (G ∘ X) μ) (hi : MeasureTheory.Integrable (fun w => f (X w) * (Y w - X w)) μ) :
+  ∫ (w : Ω), f (X w) * (Y w - X w) ∂μ < 0
 def LQGEntropy.shannon.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
 fun {ι} [Fintype ι] p => ∑ i, (p i).negMulLog
 LQGEntropy.refinement.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (p : ι → ℝ) (q : ι → κ → ℝ)
@@ -513,6 +560,8 @@ SHA-256 inputs
 6f5dd9971cc140e03ec62fb68d69b2b9ea710e8d30f918eea8d110c60a40b05a  DistancePair.lean
 1df96a13dc752d48572fe5533b512add788cb5beb5777f1dd4070c6d592beca3  EntropyBridges.lean
 6d843be0fea6ec45a30593ed70b39950a4d67d5b52803672486bf7880decb553  Examples.lean
+bc6fdf439d835573cdb092fab7e5e9fddf4d5a89d0ba3a1429feeb45d498e8a8  Exploration.lean
+dcc71f86af0d780757cc3dcf1da3e4ee7e7164c52e90550c6ae9fe038a32f818  ExplorationChecks.lean
 236861a0d64637d5feda08bb85e9c0dd02f7d72b8baf620328815054cc5ea726  LQGEntropy.lean
 b804a1641c99c606d05a0ff582d1efc4d19b50ca5c3cf95aa9a28c57e47e7549  ReviewChecks.lean
 ed9af230959ebb7f9ee60d04aafd2a574ba2cf6cd9d8beb4c0272635eb17cd64  StageChecks.lean
@@ -520,6 +569,6 @@ aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-fc6cd8e170465b390fde9e247f5659cc98ce490493347f8a0059dd2a691ac41a  lakefile.toml
+39b4b16564709a2be2c47f2d9a453b43020c9592241799ae18b189f1b3d5bf61  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-75b15221f882588e222e8b5ec4e9835df603067346d9720f66825c6ad3c4e5f3  verify.py
+1dd0f10776ebf1c16a2015d39b678a11d70afbd6af8dd369cb9e73e8e916e346  verify.py

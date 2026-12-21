@@ -1,5 +1,18 @@
 # Lean progress
 
+## Stage 3 · 21 December 2026
+
+The cumulative project has **111 named theorems, 14 definitions, one structure, 66 typed examples and 14 modules**. Ten theorems and eight checks are new. The manuscript is *Entropy of nested loops on quantum disks and random planar maps*, source SHA-256 `9846e1e2ff8cb17838cd9c9ed3c2e8973cb2eaa5e7c2c5aa61f9db6aac02c876`. The core labels 1.1, 8.1 and 8.5 are preserved. The proofs in Sections 5 to 7 now precede the density arguments. The earlier multi-generation Fourier argument has been replaced.
+
+| Written target | Checked in [Exploration](Exploration.lean) | Inputs and limits |
+|---|---|---|
+| Theorem 8.5 | `forget_generation` uses contraction and the tower property for complex-valued functions. `band_product` bounds a finite product. `stopped_counts` bounds the mean squared contraction by the exceptional probability plus the deterministic-time count transform. `frequency_integrability` gives a common full event and integrable norms for countably many frequency weights. | Supply the characteristic kernels and independence, the stable jump law with its tilt, the early-hit and Poisson bounds and the integrable mean envelopes. Inversion and the conditional densities are written proofs. |
+| Theorem 9.1 and Corollary 9.2 | `strict_tangent`, `stationary_gain`, `stationary_loss`. Take X and Y to be consecutive log areas, f the conditional tilt in log coordinates and G its primitive. No exchangeability assumption. | Supply equality in distribution, almost sure inequality, a derivative with the strict order and both integrability hypotheses. The tagged disk construction, its identification with entropy, and the exact limits remain external. |
+| Lemma 10.2 | `two_blocks` proves the inverse-weight comparison for nonnegative counts. | The forest representation, independence, asymptotics and volume estimate remain external. |
+| Theorem 10.1 and Corollary 10.3 | `omitted_cells` handles finite tails including zero masses. `fixed_window` converts convergence of the centered means and strict limiting gaps to all depths in a fixed finite window. | Supply the power sum estimates, the cascade and volume convergence, and the joint limit. No comparison of consecutive map sizes is proved. |
+
+The [typed checks](ExplorationChecks.lean) include the quadratic tangent test, the empty band, an unbalanced forest, exponent 7/8, a stopped count at contraction 1/2 and a window through four increments. The tangent proof uses Mathlib's mean value theorem, and equality of expectations follows from `IdentDistrib`. No additional external code was vendored. Two kernel replays, one from a fresh project using the same pinned dependency cache, gave identical [records](verification.txt) with SHA-256 `275f40680531996e80406f32229298a5e09e68b3dbdb97016d79ee96130e0648`. The verifier audited all 126 named declarations.
+
 ## Stage 2 · 21 December 2026
 
 The cumulative project has **101 named theorems, 14 definitions, one structure, 58 typed examples and 12 modules**. The additions are 19 named theorems and 8 examples. Counts concern this library. Neither paper has been completely formalized.

@@ -1,10 +1,12 @@
 # Open problems and formalization queue
 
-Stage 2, 21 December 2026. The research questions and the library tasks below have different status.
+Stage 3, 21 December 2026. The research questions and the library tasks below have different status.
+
+The earlier conditional smoothness question is addressed in the revised written Theorem 8.5 by an expected Fourier modulus bound. It still needs independent mathematical review. Lean checks parts of that bound. The next formal target is the change-of-measure estimate from the stopped-count lemma.
 
 ## Research questions
 
-1. Does the exploration error still have a smooth density when only the surface is fixed? The revised draft proves absolute continuity at that level and smoothness when the first geometric generation is also fixed. Its variance is finite and strictly positive for almost every surface. The regularity argument awaits independent review.
+1. For the ordinary dilute Boltzmann model at fixed depth and one fixed rule for residual cells, is mean loop entropy monotone in the half-perimeter? The new disk draft proves a limit and strict centered increases in depth through any fixed window for sufficiently large maps. Test the perimeter comparison with the forest representation. The outside vertex convention can change the comparison.
 2. How does an annulus evolve under an exploration that keeps both boundary lengths and the modulus? The equal-modulus cut supplies an explicit calibration. A branching law would require additional analysis.
 3. Which other triples of weights admit a conditional experiment with a metric gap? The one-bit proof requires a triangle inequality and does not apply to an arbitrary power above one.
 4. Can the distribution of a single sampled bead at fixed perimeter be extended to a tractable description of the whole partition? Can deterministic level averages on cones or wedges have a limit despite the failure of deterministic additive centering?

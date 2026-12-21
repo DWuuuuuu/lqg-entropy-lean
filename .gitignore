@@ -22,3 +22,5 @@
 !/DiskReview.lean
 !/Beyond.lean
 !/StageChecks.lean
+!/Exploration.lean
+!/ExplorationChecks.lean

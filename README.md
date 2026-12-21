@@ -8,6 +8,8 @@ The [calculus and convergence module](SurfaceEntropy.lean) proves scaling, the p
 
 The second checkpoint, `stage-2`, adds [the disk review](DiskReview.lean) and [results beyond the disk](Beyond.lean). These include the projected convergence estimate given the probabilistic inputs, the null exceptional set for the bump minors, two Fourier estimates, a weighted series criterion, and the strict comparison under a product coupling. The [additional examples](StageChecks.lean) check both logarithmic endpoints. See the proof map for what remains analytic.
 
+The third checkpoint, `stage-3`, adds [Exploration](Exploration.lean) and [eight statement checks](ExplorationChecks.lean). The main new argument is strict gain or loss for a pair with equal marginals, using only a strict tangent inequality and integrability. This is the comparison step for the tagged areas. Other statements handle the effect of forgetting a generation, stopped counts, frequency integrability, two forest blocks, omitted entropy and fixed depths on growing maps. The probabilistic identifications and the full convergence theorems remain outside Lean.
+
 ## Read the evidence
 
 - [Proof map and verification scope](LEAN_PROGRESS.md)
