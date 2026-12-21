@@ -1,5 +1,7 @@
 # Entropy of quantum surfaces in Lean 4
 
+The current checkpoint, `stage-4`, adds [MapSize](MapSize.lean) and [13 typed examples](MapSizeChecks.lean). It checks parts of the second disk and planar-map draft, including the passage from comparisons at fixed ratios to adjacent increments, and a criterion for infinitely many decreases at exact vertex counts. See the [theorem-by-theorem record](LEAN_PROGRESS.md) for the required probabilistic estimates. The two full scaling theorems remain written mathematics.
+
 This repository tracks the parts of the entropy project checked in Lean. The first checkpoint, `stage-1`, brings three earlier sets of lemmas together with new work on the four-part paper *Entropy of quantum surfaces from cuts and marked points*.
 
 The key result from stage 1 is [the sharp bound for a distance-weighted pair](DistancePair.lean). For two samples from the same probability, weight the pair by its distance and normalize. The expected log of the explicit joint-to-marginal density ratio is at most log 2. For a genuine metric and positive finite mean distance, equality holds exactly when two distinct points carry the whole base probability. See [a metric-space specialization](SurfaceChecks.lean).

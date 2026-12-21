@@ -1,5 +1,14 @@
 # Open problems and formalization queue
 
+## Stage 4 · 21 December 2026
+
+1. At each **fixed** positive depth, determine the first nonzero term in the difference of unpointed means at consecutive half-perimeters. The written uniform leading term vanishes in this regime. It proves eventual strict increase inside and above the transition.
+2. At fixed boundary and depth, test whether the conditional mean tends to zero through all vertex counts. The moment gap proves only a zero lower limit and infinitely many strict decreases.
+3. Quantify the approach to the terminal gasket cost and locate the first reversal of the centered depth gain. The written comparison gives no uniqueness theorem for the maximizing depth.
+4. For Lean, prioritize a finite conditional Jensen estimate for the entropy-weighted moment, the forest Laplace mixture bounds and centered marks. General triangle weights, spheres and annuli require separate probabilistic inputs.
+
+## Prior Queue
+
 Stage 3, 21 December 2026. The research questions and the library tasks below have different status.
 
 The earlier conditional smoothness question is addressed in the revised written Theorem 8.5 by an expected Fourier modulus bound. It still needs independent mathematical review. Lean checks parts of that bound. The next formal target is the change-of-measure estimate from the stopped-count lemma.

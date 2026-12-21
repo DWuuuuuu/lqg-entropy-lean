@@ -1,5 +1,11 @@
 # Applications of the checked results
 
+## Stage 4 · 21 December 2026
+
+- **Consecutive sizes.** For a sum of a smooth part and a remainder, `adjacent_from_secant` controls the discrepancy between the secant and the first step by the length times the second-difference bound plus twice the remainder's first-difference bound. `transfer_limit` handles the two limits. The estimate prevents treating a convergent ratio comparison alone as a proof of monotonicity.
+- **Complementary gains.** After normalizing by the boundary and depth scales, the two gains approach complementary functions of the same moving parameter. `complementary_gains` gives the sum limit even when the parameter has no limit. `centered_reversal` requires a positive lower bound on the profile. The analytic profiles and map estimates are inputs.
+- **Exact counts.** The finite entropy bound `address_entropy` and the series result `downward_steps` can be used outside random maps. The latter requires a divergent series of nonnegative weights, convergence after weighting by the observed mean and positive means at unbounded sizes. It does not imply convergence of the whole sequence.
+
 ## Stage 3 · 21 December 2026
 
 - **Strict direction from identical marginals.** A backward affine representation of tagged area makes the conditional weight a strictly monotone function of log area. Subtract the primitive at two consecutive log areas. Identical marginals cancel its expectation and strict tangency fixes the sign. High value for the centered entropy question, short once the tagged law is established. The analytic comparison is checked by `stationary_gain` and `stationary_loss`.

@@ -1,5 +1,22 @@
 # Lean progress
 
+## Stage 4 · 21 December 2026
+
+The cumulative build contains **128 named theorems, 14 definitions, one structure, 79 typed examples and 16 replayed modules**. The 17 new statements are in [MapSize](MapSize.lean) with [13 typed checks](MapSizeChecks.lean). The [verification report](verification.txt) gives the exact signatures.
+
+The target is the second research draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*. Source SHA-256 `e4e562785b33315cf5f81464694351f9f32531d791a84ca9872cc3e7bc9bc078`. Lean report SHA-256 `d0388c9b6cef8a13aab784b6a09b8e912ae8b8678002a40e5933f97891205729`. The earlier thesis and its companion have no counterparts for these discrete theorems. No external mathematical manuscript is bundled here.
+
+| Draft target | Checked implication in namespace MapSize | Required inputs and exclusions |
+|---|---|---|
+| Theorem 9.1 and Corollary 9.2 | `tagged_square` turns a mixed expectation into negative half the mean squared difference for two identically distributed reals, with square and product integrability. Stage 3 supplies the stationary strict inequalities. | Supply the tagged disk law, the entropy identity and differentiation of the tilt. |
+| Theorem 10.1 | `omitted_limit` controls an omitted expectation from a full limit and an eventual lower bound on a retained sum. `transfer_limit` is a two-index approximation lemma in a pseudometric space. | Supply finite-coordinate convergence, exhaustion, truncation, inverse moments and a suitable metric. The forest is external. |
+| Theorem 11.1 and Lemma 11.5 | `potential_sum` telescopes the depth potential. `capped_count` relates the two truncations. `terminal_limit` gives convergence from band oscillation tending to zero for each width and a vanishing overshoot bound. | The prelimit decomposition, concentration, pointed count and lattice estimates, slow variation and stopping estimates are external. |
+| Theorem 12.1 | `slope_control`, `first_difference`, `adjacent_from_secant`, `transfer_limit` and `positive_step` give the deterministic comparison, a limit criterion and a sign criterion. | Apply on a translated block with a spare endpoint for the last second difference. Supply Lemma 12.2, the fixed-ratio limit and a positive lower bound for the limiting coefficient to infer a strict sign. |
+| Theorem 12.3 | `large_address` and `address_entropy` bound the entropy numerator on a finite set of counts at least one. `positive_test` treats the positive part of the power test. `arbitrarily_small` and `downward_steps` give small values and infinitely many strict drops under the series hypotheses. | Use weights equal to the volume probability times its r-th power. Supply the divergent and finite moments, unbounded positivity and eventually consecutive support, omitting or filling a finite prefix. |
+| Corollary 12.4 | `complementary_gains` adds limits of errors around moving profiles. `centered_reversal` gives an eventual strict upper bound for the normalized depth gain. | Supply the two profiles and the lower bound for the transition probability. |
+
+Search and replay on 21 December 2026 used the preceding repository modules and pinned Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The real logarithm inequality, finite sums, series comparison, identical distributions, metric limits and completeness are imported. Checked the types of `IdentDistrib.integral_eq`, `Metric.cauchySeq_iff'`, `cauchySeq_tendsto_of_complete` and the convergence combinators against the local toolchain. See the [Mathlib Cauchy API](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Cauchy.html). No external Lean implementation of the application was relied upon. The ordinary and clean project builds with pinned dependencies returned identical reports. The axiom audit covers 143 named declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Stage 3 · 21 December 2026
 
 The cumulative project has **111 named theorems, 14 definitions, one structure, 66 typed examples and 14 modules**. Ten theorems and eight checks are new. The manuscript is *Entropy of nested loops on quantum disks and random planar maps*, source SHA-256 `9846e1e2ff8cb17838cd9c9ed3c2e8973cb2eaa5e7c2c5aa61f9db6aac02c876`. The core labels 1.1, 8.1 and 8.5 are preserved. The proofs in Sections 5 to 7 now precede the density arguments. The earlier multi-generation Fourier argument has been replaced.

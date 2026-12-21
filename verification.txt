@@ -1,4 +1,4 @@
-PASS | 111 theorems, 15 definitions incl. structures, 66 examples, 14 modules replayed
+PASS | 128 theorems, 15 definitions incl. structures, 79 examples, 16 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
@@ -109,6 +109,23 @@ Axioms
 'LQGEntropy.vertex_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LQGEntropy.pole_mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LQGEntropy.normalize_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.large_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.address_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.arbitrarily_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.downward_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.potential_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.slope_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.adjacent_from_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.positive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.capped_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.transfer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.tagged_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.omitted_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.terminal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.complementary_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MapSize.centered_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -141,6 +158,8 @@ replaying Examples
 replaying Exploration
 replaying ExplorationChecks
 replaying LQGEntropy
+replaying MapSize
+replaying MapSizeChecks
 replaying ReviewChecks
 replaying StageChecks
 replaying SurfaceChecks
@@ -491,6 +510,43 @@ LQGEntropy.normalize_L1.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure
   (ha : 0 < ∫ (ω : Ω), f ω ∂μ) (hb : 0 < ∫ (ω : Ω), g ω ∂μ) :
   ∫ (ω : Ω), |f ω / ∫ (x : Ω), f x ∂μ - g ω / ∫ (x : Ω), g x ∂μ| ∂μ ≤
     (2 * ∫ (ω : Ω), |f ω - g ω| ∂μ) / ∫ (x : Ω), f x ∂μ
+MapSize.large_address {M R : ℝ} (hm : 0 < M) (hr : 0 ≤ R) : M * Real.log ((M + R) / M) ≤ R
+MapSize.address_entropy.{u_1} {ι : Type u_1} [DecidableEq ι] (I : Finset ι) {v : ι → ℝ} (hv : ∀ j ∈ I, 1 ≤ v j) {i : ι}
+  (hi : i ∈ I) {V : ℝ} (ht : ∑ j ∈ I, v j = V) : ∑ j ∈ I, v j * Real.log (V / v j) ≤ (V - v i) * (1 + Real.log V)
+MapSize.arbitrarily_small {w h : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 ≤ w n) (hd : ¬Summable w) (hc : Summable fun n => w n * h n)
+  {δ : ℝ} (hδ : 0 < δ) (m : ℕ) : ∃ n ≥ m, h n < δ
+MapSize.downward_steps {w h : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 ≤ w n) (hd : ¬Summable w) (hc : Summable fun n => w n * h n)
+  (hp : ∀ (m : ℕ), ∃ n ≥ m, 0 < h n) (m : ℕ) : ∃ n ≥ m, h (n + 1) < h n
+MapSize.positive_test {x v c A B t y : ℝ} (hc : 0 ≤ c) (ht : 1 ≤ t) (hv : 0 ≤ v) (hy : 0 ≤ y) (hl : A - c * B ≤ y)
+  (hb : B ≤ v) (ha : 0 < x - c * v → t * x ≤ A) : t * max (x - c * v) 0 ≤ y
+MapSize.potential_sum (A : ℕ → ℝ) (k : ℕ) : ∑ i ∈ Finset.range k, (A (i + 1) - A i) = A k - A 0
+MapSize.slope_control (f : ℕ → ℝ) {A : ℝ} (hA : 0 ≤ A) (n : ℕ)
+  (h : ∀ i < n, |f (i + 2) - f (i + 1) - (f (i + 1) - f i)| ≤ A) : |f n - f 0 - ↑n * (f 1 - f 0)| ≤ ↑n ^ 2 * A
+MapSize.first_difference (e : ℕ → ℝ) {B : ℝ} (n : ℕ) (h : ∀ i < n, |e (i + 1) - e i| ≤ B) : |e n - e 0| ≤ ↑n * B
+MapSize.adjacent_from_secant (f e : ℕ → ℝ) {A B : ℝ} (hA : 0 ≤ A) {n : ℕ} (hn : 0 < n)
+  (hf : ∀ i < n, |f (i + 2) - f (i + 1) - (f (i + 1) - f i)| ≤ A) (he : ∀ i < n, |e (i + 1) - e i| ≤ B) :
+  |(f n + e n - (f 0 + e 0)) / ↑n - (f 1 + e 1 - (f 0 + e 0))| ≤ ↑n * A + 2 * B
+MapSize.positive_step {p a b c : ℝ} (hp : 0 < p) (he : |p * (b - a) - c| < c) : a < b
+MapSize.capped_count (n k : ℕ) : ↑n - ↑(n - k) = ↑k - ↑(k - n)
+MapSize.transfer_limit.{u_1} {E : Type u_1} [PseudoMetricSpace E] {x b : ℕ → E} {y : ℕ → ℕ → E} {a : E}
+  (hApprox : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (j : ℕ) (n : ℕ) in Filter.atTop, dist (x n) (y j n) < ε)
+  (hFixed : ∀ (j : ℕ), Filter.Tendsto (y j) Filter.atTop (nhds (b j)))
+  (hLimit : Filter.Tendsto b Filter.atTop (nhds a)) : Filter.Tendsto x Filter.atTop (nhds a)
+MapSize.tagged_square.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X Y : Ω → ℝ}
+  (he : ProbabilityTheory.IdentDistrib X Y μ μ) (hx : MeasureTheory.Integrable (fun w => X w ^ 2) μ)
+  (hd : MeasureTheory.Integrable (fun w => X w * (Y w - X w)) μ) :
+  ∫ (w : Ω), X w * (Y w - X w) ∂μ = -(1 / 2) * ∫ (w : Ω), (Y w - X w) ^ 2 ∂μ
+MapSize.omitted_limit {T F : ℕ → ℝ} {t f ε : ℝ} (ht : Filter.Tendsto T Filter.atTop (nhds t))
+  (hf : ∀ (δ : ℝ), 0 < δ → ∀ᶠ (n : ℕ) in Filter.atTop, f - δ ≤ F n) (h : t - f < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, T n - F n < ε
+MapSize.terminal_limit {d tail : ℕ → ℝ} {band : ℕ → ℕ → ℝ}
+  (hBand : ∀ (b : ℕ), Filter.Tendsto (band b) Filter.atTop (nhds 0)) (hTail : Filter.Tendsto tail Filter.atTop (nhds 0))
+  (hStop : ∀ (b M p : ℕ), M < p → |d p - d M| ≤ band b M + tail b) : ∃ c, Filter.Tendsto d Filter.atTop (nhds c)
+MapSize.complementary_gains {P K F : ℕ → ℝ} (hp : Filter.Tendsto (fun i => P i - F i) Filter.atTop (nhds 0))
+  (hk : Filter.Tendsto (fun i => K i - (1 - F i)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun i => P i + K i) Filter.atTop (nhds 1)
+MapSize.centered_reversal {K F : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hF : ∀ᶠ (i : ℕ) in Filter.atTop, δ ≤ F i)
+  (hk : Filter.Tendsto (fun i => K i - (1 - F i)) Filter.atTop (nhds 0)) : ∀ᶠ (i : ℕ) in Filter.atTop, K i < 1
 def SurfaceEntropy.entropy : (ℝ → ℝ) → ℝ :=
 fun B => Real.log (B 1) - deriv B 1 / B 1
 SurfaceEntropy.product {B C : ℝ → ℝ} (hb : 0 < B 1) (hc : 0 < C 1) (db : DifferentiableAt ℝ B 1)
@@ -563,12 +619,14 @@ SHA-256 inputs
 bc6fdf439d835573cdb092fab7e5e9fddf4d5a89d0ba3a1429feeb45d498e8a8  Exploration.lean
 dcc71f86af0d780757cc3dcf1da3e4ee7e7164c52e90550c6ae9fe038a32f818  ExplorationChecks.lean
 236861a0d64637d5feda08bb85e9c0dd02f7d72b8baf620328815054cc5ea726  LQGEntropy.lean
+17279ede33d76ddb13792733f0be58a84dc306dc5dab36aa85f7d19d4e2e4cb0  MapSize.lean
+28781ea5f8d345df99753bdbbdde3fe8b23d1c318b99127c415d4d30eaac6f5d  MapSizeChecks.lean
 b804a1641c99c606d05a0ff582d1efc4d19b50ca5c3cf95aa9a28c57e47e7549  ReviewChecks.lean
 ed9af230959ebb7f9ee60d04aafd2a574ba2cf6cd9d8beb4c0272635eb17cd64  StageChecks.lean
 aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.lean
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-39b4b16564709a2be2c47f2d9a453b43020c9592241799ae18b189f1b3d5bf61  lakefile.toml
+4afc486f39fdfaa01009037ce2dacedcb8f0e32a47988f69cd27cf4e6818b6f6  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-1dd0f10776ebf1c16a2015d39b678a11d70afbd6af8dd369cb9e73e8e916e346  verify.py
+e3985c6adea7b4e9bcb6e5cd07d8d8cf6f849846ac481357088aecadb096433d  verify.py

@@ -24,3 +24,5 @@
 !/StageChecks.lean
 !/Exploration.lean
 !/ExplorationChecks.lean
+!/MapSize.lean
+!/MapSizeChecks.lean

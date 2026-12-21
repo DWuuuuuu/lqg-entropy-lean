@@ -1,5 +1,17 @@
 # Manuscript review
 
+## Stage 4 · 21 December 2026
+
+The second edition of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps* retains the core numbering through Section 10. No parallel theorem in the earlier thesis or its welding companion supplies this discrete model. The [formal register](LEAN_PROGRESS.md) records the source digest.
+
+- Theorem 9.1 needs the area tilt of the ordinary disk. Distinguish a point sampled after area bias from a point on an ordinary disk. The tagged sequence has equal marginals. Its reversibility is unnecessary.
+- Theorem 10.1 is joint through a fixed number of levels. One must prove convergence of expected power sums, control discarded addresses, unpoint the gasket and control small total volumes. Total volume convergence alone would be insufficient.
+- Theorem 11.1 treats both scales growing. The written proof uses the pointed count law, a terminal reward, centered sums and a lattice correction. In Theorem 12.1 the analytic input for an adjacent step is Lemma 12.2. For fixed positive depth the sign remains unresolved even after the leading asymptotic is known.
+- In Theorem 12.3 the boundary stays fixed. The entropy-weighted series converges at an exponent where the volume moment diverges. The support is eventually consecutive. This gives infinitely many downward steps without proving an ordinary conditional limit.
+- In Corollary 12.4 neighboring depths on the same map use the same initial generations. Marginal convergence to two equal laws would not suffice to subtract their random limits.
+
+The new Lean work verifies the named implications in the register. The model constructions, the analytic estimates and their application to the manuscript remain open formalization tasks. No priority claim follows from the build.
+
 ## Stage 3 · 21 December 2026
 
 The disk article retains the three main numbers from the four-part revision. The map section is new. The earlier SLE paper and thesis do not provide these map or disk identifications. The [progress record](LEAN_PROGRESS.md) specifies the exact edition and formal scope.
