@@ -1,5 +1,11 @@
 # Manuscript review
 
+## Stage 7 · 21 December 2026
+
+The first increasing depth has two distinct inputs. The coefficient test concerns the whole-map pointed split. Its sign is reversed after unpointing and taking the adjacent perimeter difference. The fifth draft keeps the forward difference outside the normalization and tracks the discrete cell error before Mellin inversion. The subtracted solution in Proposition 14.5 is essential, since the unsubtracted leading power fails absolute summability against the dual weight.
+
+The width of an uncertainty interval about a root does not count crossings. Theorem 14.7 controls a first difference of normalized coefficients and treats the approach to the transition from below. Theorem 14.9 then studies the limiting series. Its simple zero alone would not rule out other zeros of the approximating functions near the endpoints. The written proof regularizes both ends and controls a derivative before drawing that conclusion. See [the exact Lean coverage](LEAN_PROGRESS.md).
+
 ## Stage 6 · 21 December 2026
 
 **S6.1 · Applied, third to fourth draft.** In 13.3 retain the constant by taking the large index limit at a fixed positive parameter. The signed residual and the weight for the positive inverse are now explicit. In 13.4 the lower-limit inequality gives a strict gap. In 13.5 the full rational factor retains the outer derivative. At equal powers the singleton correction is positive but smaller than the grouped loss. No change in the conclusions of 13.1 or 13.7. See [the exact formal coverage](LEAN_PROGRESS.md).

@@ -1,5 +1,25 @@
 # Lean progress
 
+## Stage 7 · 21 December 2026
+
+Target the fifth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*, TeX SHA-256 `ad818ddd0a30957c1ca6478b3ced6e7588e2099674316174e658c42237d29175`. The [report](verification.txt) has SHA-256 `71e4d13bf4d3534a4330d1dae541efeafb70821c8ce5d30a2a5581cbd2231534`. Stage 6 pins the preceding draft. The discrete entropy comparison is specific to this paper.
+
+[Crossing](Crossing.lean) adds 17 named theorems, four definitions and [13 typed examples](CrossingChecks.lean). The cumulative inventory is 173 theorems, 18 definitions, one structure and 113 examples. The workspace and a fresh project build produced identical reports. All 22 modules replayed and 192 named declarations passed the existing axiom check.
+
+| Paper | Lean result | Boundary |
+|---|---|---|
+| Theorem 14.1 | `meeting_sign` proves the sign when a finite tail block dominates the error. Stage 6 has `Reversal.first_scale`. | Requires the signed coefficient decomposition and the tail lower estimate. |
+| Lemma 14.4 | `cell_error` proves the two unit-cell bounds, including the logarithmic derivative in the perimeter. | The weight asymptotic, summation and Mellin arguments are external. |
+| Proposition 14.5 | `row`, `dual`, `dual_invariant`, `one_split` specialize Stage 6 to the tilted matrix and derive cancellation from three forced equations. | Supply positivity, ordered sequences, the forced row sums and summability of the centered error and data. The analytic coefficient and the total weight formula still need identification. |
+| Lemma 14.6 | `inverse_bound` proves the estimate for a complex equation with a real positive majorant kernel. | Requires the weighted row bound, residual estimate and membership in the weighted space. |
+| Theorem 14.7 | `lattice_cut` gives the exact integer threshold and identifies the only possible tie inside a monotone normalized window. | The sign and difference estimates on the Hermite windows are analytic inputs. |
+| Theorem 14.9 | `telescope`, `sum_two`, `sum_exists`, `score_strict`, `unique_zero` give the actual infinite-series result on the open interval. `tan_scale` and `half_depth` give the ratio limit for convergent roots. | The series proof is unconditional. The uniform split estimate and convergence of the regularized score with one derivative remain written arguments. |
+| Theorem 14.11 | `onset_zero` solves the limiting scalar equation. | Convergence to the equation and stability of zeros remain analytic inputs. |
+
+Corollary 14.8 and Proposition 14.12 remain outside Lean. The tests include an empty range, points strictly on each side of the unique root, a tied depth, a genuinely complex right hand side and positive integer half-perimeters. Nothing here formalizes the entire signed saddle point calculation or the law of a random map.
+
+The pinned Mathlib [nonnegative series criterion](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean#L578), [ordered sums](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Topology/Algebra/InfiniteSum/Order.lean#L137) and [norm comparison](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L125) supply standard ingredients. Local source, typed searches and public Lean documentation and GitHub searches for the infinite-sum and planar-map comparisons did not identify an existing formalization of this entropy statistic.
+
 ## Stage 6 · 21 December 2026
 
 Target the fourth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*, TeX SHA-256 `4f2c6312f573e28e4b7596c5e64b9f09122fb1a24928191a85f360134289f2f1`. The [report](verification.txt) has SHA-256 `abbfa3334aea844b3851a5a472b28a26b366e36dd377ff55e3ec300535457ed7`. The preceding third edition is pinned by Stage 5. These discrete perimeter arguments have no matching statement in the earlier thesis or its SLE welding paper.

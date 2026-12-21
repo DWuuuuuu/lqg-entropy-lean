@@ -1,5 +1,11 @@
 # Open problems and formalization queue
 
+## Stage 7 · 21 December 2026
+
+* Determine uniqueness on the full open parameter interval. Proposition 14.12 reduces a sufficient condition to downward steps of the centered discrete source. An effective last possible step and rigorous enclosures on the preceding indices would be useful.
+* For formal verification, prioritize the passage from the regularized coefficient with uniform derivative control to one simple zero. The infinite series itself has a checked unique zero in [Crossing](Crossing.lean).
+* Bound the analytic continuation and the Cauchy integral uniformly in the approach to the Gaussian transition. The weighted inverse and quadrature estimates are checked, while their application to the transformed map law is external.
+
 ## Stage 6 · 21 December 2026
 
 The first question of Stage 5 now has an implicit location in the fourth draft, Theorem 14.1. The following questions remain.

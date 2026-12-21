@@ -30,3 +30,5 @@
 !/PerimeterChecks.lean
 !/Reversal.lean
 !/ReversalChecks.lean
+!/Crossing.lean
+!/CrossingChecks.lean

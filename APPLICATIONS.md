@@ -1,5 +1,11 @@
 # Applications of the checked results
 
+## Stage 7 · 21 December 2026
+
+1. Theorem 14.9 compares the first increasing depth with the transition depth near the upper endpoint. The checked series evaluation identifies the only candidate, and `Crossing.half_depth` turns convergence of the rescaled zero into the limiting fraction. This avoids numerical root finding for the limiting equation.
+2. Theorem 14.7 counts changes at integer depths even when there is a tie. The checked `Crossing.lattice_cut` uses any positive normalization that makes the local sequence strictly increasing. Reversing the sign handles a downward change.
+3. The operator estimate `Crossing.inverse_bound` applies to complex data on any index type. It eliminates the unknown initial bound on the solution by iterating a nonnegative majorant. It still requires a strict contraction on the chosen weight.
+
 ## Stage 6 · 21 December 2026
 
 - **Leading bias cancellation, Corollary 13.8.** With the same map and depth, count stopped addresses both ways. Weight the grouped value by the ratio of the singleton coefficient to the grouping loss. The leading terms cancel for every fixed positive depth. This gains one power of the logarithm in the mean error. The [typed application](ReversalChecks.lean) uses the Gamma bound and a common remainder envelope. It gives no variance claim.

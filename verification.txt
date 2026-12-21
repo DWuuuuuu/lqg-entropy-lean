@@ -1,4 +1,4 @@
-PASS | 156 theorems, 15 definitions incl. structures, 100 examples, 20 modules replayed
+PASS | 173 theorems, 19 definitions incl. structures, 113 examples, 22 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
@@ -13,6 +13,27 @@ Axioms
 'Beyond.small_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Beyond.bead_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Beyond.pick_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.term_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.sum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.sum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.score_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.tan_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.half_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.onset_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.dual_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.cell_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.lattice_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.meeting_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiskReview.radius_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiskReview.simple_zeros_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiskReview.minor_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -179,6 +200,8 @@ Axioms
 Kernel replay
 replaying Beyond
 replaying Checks
+replaying Crossing
+replaying CrossingChecks
 replaying DiskReview
 replaying DistancePair
 replaying EntropyBridges
@@ -225,6 +248,52 @@ Beyond.pick_gain.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.
   (hd : ∀ᵐ (x : Ω) ∂μ, 0 < D x ∧ D x < 1) (hi : MeasureTheory.Integrable (fun x => -Real.log (B x)) μ)
   (hj : MeasureTheory.Integrable (fun x => -Real.log (D x)) μ) :
   ∫ (x : Ω), -Real.log (B x) ∂μ < ∫ (x : Ω), -Real.log (B x * D x) ∂μ
+def Crossing.term : ℝ → ℕ → ℝ :=
+fun a n => 4 * a / ((2 * ↑n + 3) ^ 2 - a ^ 2)
+def Crossing.score : ℝ → ℝ :=
+fun a => ∑' (n : ℕ), Crossing.term a n - 4 * a / (a ^ 2 - 1)
+Crossing.denominator (n : ℕ) {a : ℝ} (ha : a ∈ Set.Ioo 1 3) : 0 < (2 * ↑n + 3) ^ 2 - a ^ 2
+Crossing.term_positive (n : ℕ) {a : ℝ} (ha : a ∈ Set.Ioo 1 3) : 0 < Crossing.term a n
+Crossing.telescope (n : ℕ) : ∑ i ∈ Finset.range n, Crossing.term 2 i = 8 / 3 - 2 / (2 * ↑n + 1) - 2 / (2 * ↑n + 3)
+Crossing.sum_two : HasSum (Crossing.term 2) (8 / 3)
+Crossing.sum_exists {a : ℝ} (ha : a ∈ Set.Ioo 1 3) : Summable (Crossing.term a)
+Crossing.score_strict : StrictMonoOn Crossing.score (Set.Ioo 1 3)
+Crossing.two_zero : Crossing.score 2 = 0
+Crossing.unique_zero {a : ℝ} (ha : a ∈ Set.Ioo 1 3) : Crossing.score a = 0 ↔ a = 2
+Crossing.tan_scale : Filter.Tendsto (fun x => Real.tan x / x) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+Crossing.half_depth {x a : ℕ → ℝ} (hx : Filter.Tendsto x Filter.atTop (nhdsWithin 0 (Set.Ioi 0)))
+  (ha : Filter.Tendsto a Filter.atTop (nhds 2)) :
+  Filter.Tendsto (fun i => Real.tan (x i) / Real.tan (a i * x i)) Filter.atTop (nhds (1 / 2))
+Crossing.onset_zero {w x : ℝ} (hw : w < 1) (hx : 0 < x) : w - 1 + 1 / x = 0 ↔ x = 1 / (1 - w)
+def Crossing.row.{u_1} : {ι : Type u_1} → (ι → ℝ) → (ι → ℝ) → ℝ → ι → ι → ℝ :=
+fun {ι} p ρ r i j => r * (p i / (p i + p j) * ρ j)
+def Crossing.dual.{u_1} : {ι : Type u_1} → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → ι → ℝ :=
+fun {ι} p ρ f g i => ρ i / p i * (g i - f i)
+Crossing.dual_invariant.{u_1} {ι : Type u_1} {p ρ f g : ι → ℝ} {r : ℝ} (hp : ∀ (i : ι), 0 < p i)
+  (hf : ∀ (i : ι), HasSum (fun j => Crossing.row p ρ r i j * f j) (f i - 1))
+  (hg : ∀ (i : ι), HasSum (fun j => Crossing.row p ρ r i j * g j) (g i - 1)) (j : ι) :
+  HasSum (fun i => Crossing.dual p ρ f g i * Crossing.row p ρ r i j) (Crossing.dual p ρ f g j)
+Crossing.one_split.{u_1} {ι : Type u_1} {p ρ f g u y : ι → ℝ} {r A c v : ℝ} (hp : ∀ (i : ι), 0 < p i)
+  (hρ : ∀ (i : ι), 0 ≤ ρ i) (hr : 0 ≤ r) (ho : ∀ (i : ι), f i ≤ g i)
+  (hf : ∀ (i : ι), HasSum (fun j => Crossing.row p ρ r i j * f j) (f i - 1))
+  (hg : ∀ (i : ι), HasSum (fun j => Crossing.row p ρ r i j * g j) (g i - 1))
+  (hy : ∀ (i : ι), HasSum (fun j => Crossing.row p ρ r i j * y j) (y i - u i))
+  (he : Summable fun i => Crossing.dual p ρ f g i * (y i - (A / c + v * r / (1 - r)) * f i))
+  (hs : Summable (Crossing.dual p ρ f g)) (hz : 0 < ∑' (i : ι), Crossing.dual p ρ f g i)
+  (hu : Summable fun i => Crossing.dual p ρ f g i * u i) :
+  A / c = (∑' (i : ι), Crossing.dual p ρ f g i * u i) / ∑' (i : ι), Crossing.dual p ρ f g i - v * r / (1 - r)
+Crossing.cell_error {p j v : ℝ} (hp : 0 < p) (hj : 0 < j) (hl : j ≤ v) (hr : v ≤ j + 1) :
+  |p / (p + j) / j - p / (p + v) / v| ≤ 2 / j ^ 2 ∧ |p / (p + j) ^ 2 - p / (p + v) ^ 2| ≤ 2 / j ^ 2
+Crossing.inverse_bound.{u_1} {ι : Type u_1} {K : ι → ι → ℝ} {Q : ι → ι → ℂ} {f : ι → ℝ} {e d : ι → ℂ} {q B C : ℝ}
+  (hq : 0 ≤ q) (h1 : q < 1) (hB : 0 ≤ B) (hC : 0 ≤ C) (hf0 : ∀ (i : ι), 0 ≤ f i) (hK : ∀ (i j : ι), ‖Q i j‖ ≤ K i j)
+  (hf : ∀ (i : ι), Summable fun j => K i j * f j) (hk : ∀ (i : ι), ∑' (j : ι), K i j * f j ≤ q * f i)
+  (he : ∀ (i : ι), ‖e i‖ ≤ C * f i) (hd : ∀ (i : ι), ‖d i‖ ≤ B * f i)
+  (ht : ∀ (i : ι), HasSum (fun j => Q i j * e j) (e i - d i)) (i : ι) : ‖e i‖ ≤ B / (1 - q) * f i
+Crossing.lattice_cut {x w : ℕ → ℝ} {l u : ℕ} (hlu : l ≤ u) (hl : x l < 0) (hu : 0 < x u)
+  (hw : ∀ i ∈ Set.Icc l u, 0 < w i) (hd : ∀ (i : ℕ), l ≤ i → i < u → w i * x i < w (i + 1) * x (i + 1)) :
+  ∃ k ∈ Set.Ioc l u, (∀ i ∈ Set.Icc l u, 0 < x i ↔ k ≤ i) ∧ ∀ i ∈ Set.Icc l u, x i = 0 → k = i + 1
+Crossing.meeting_sign {a : ℕ → ℝ} (ha : HasSum a 1) (hp : ∀ (j : ℕ), 0 ≤ a j) {d e : ℝ} (hd : 0 < d) (n m : ℕ)
+  (he : |e| < d * ∑ j ∈ Finset.range m, a (n + 1 + j)) : d * (∑ j ∈ Finset.range (n + 1), a j - 1) + e < 0
 DiskReview.radius_slope {a : ℝ} (h : Real.cos a ≠ 0) :
   HasDerivAt (fun q => Real.cos a / Real.cos (a - Real.pi * (2 * q))) (-(2 * Real.pi * Real.tan a)) 1
 DiskReview.simple_zeros_countable (f : ℝ → ℝ) : {x | f x = 0 ∧ ∃ d, d ≠ 0 ∧ HasDerivAt f d x}.Countable
@@ -728,6 +797,8 @@ TriangleRefinements.wick_exponent (a w t r : ℝ) (ha : a ^ 2 = 1 / 2) :
 SHA-256 inputs
 99116ddee06d6097073a0c9bc04bef5b607a9ce8918f3332ad9c91455d56a597  Beyond.lean
 722de5d90f34cb429227caf5b4e12c144892e7cf731d40a15cc573eb8eb82d3f  Checks.lean
+ef554b2bf63a0193872766468673014dbf3eb17955e41c1fb8f93c1010b91ea0  Crossing.lean
+0c2e9a51ebe3f974071f68a7fb78b3793c17549af06830836439d300265c3935  CrossingChecks.lean
 18b389e825917ce892183c0d0de3bdcd02d3304d1c8742f58ce422e92faa3952  DiskReview.lean
 6f5dd9971cc140e03ec62fb68d69b2b9ea710e8d30f918eea8d110c60a40b05a  DistancePair.lean
 1df96a13dc752d48572fe5533b512add788cb5beb5777f1dd4070c6d592beca3  EntropyBridges.lean
@@ -747,6 +818,6 @@ aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-d0ef82a23d9a107c1081dfdd2c2cf3265c31dcd104b844ab8a993324aa7497f7  lakefile.toml
+423f159ee3c2897d053725b0a85ab77a129af6bacd5637586ed79842ed9d088b  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-1a0af6756abe8256fe6e64d9db13b6ea2b60fadda157c3792b14800423c64977  verify.py
+e8ce60c7bbbe136712287651ff602566dc19669ccb31f9733fbe3b4d903aeddd  verify.py
