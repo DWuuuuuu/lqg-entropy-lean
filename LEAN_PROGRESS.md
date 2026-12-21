@@ -1,5 +1,22 @@
 # Lean progress
 
+## Stage 8 · 21 December 2026
+
+The target is the sixth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*. The TeX SHA-256 is `4b87ea1ff44f09af2916eb6d281fe5ec0dbc5daea4228d1809a216af65d2a3ab`. The [Lean report](verification.txt) has SHA-256 `6e234442db8310d716856f16f396315079bce1cd1f44655e430173dff2f1b779`. The paper's separate interval checker has SHA-256 `7a22ebdbf948888be1a03e0f52ad676edac6e1396b75f6c489e5ec2e65119761`. Lean does not import or trust that computation.
+
+[Uniqueness](Uniqueness.lean) adds 15 named theorems and [ten typed examples](UniquenessChecks.lean). The cumulative inventory is 188 theorems, 18 definitions, one structure and 123 examples. All 24 modules replayed. The 207 named declarations passed the axiom check. A fresh project directory with the same pinned dependency checkout produced a byte-identical report.
+
+| Paper | Checked statement | Hypotheses still supplied |
+| --- | --- | --- |
+| 14.7 | `downward_cut` and the earlier `Crossing.lattice_cut` give the two orientations and the restriction on ties. | The local estimates on the normalized coefficients and exclusion of the other depths. |
+| 14.9 and 14.11 | `stable_zero` gives existence, uniqueness and simplicity on the chosen bracket. Stage 7 treats the limiting series at two and the algebra of the other endpoint. | Uniform value and derivative estimates, the signs outside that bracket and the identification of the map score. |
+| 14.10 | `half_mass`, `absorb`, `normalized_error` check the operator mass comparison, absorption and a small denominator bound. | Uniform lattice, density and volume estimates. |
+| 14.12 | `ratio_step` gives the derivative induction step. `above`, `score_slope`, `no_second` and `one_simple` prove the sufficient criterion including the infinite sums and passage to a unique simple zero. | The recurrence identification, convergence and derivative identity for the actual weights, pole signs, source growth and downward step test. |
+| 14.13 and 14.14 | `positive_tail`, `tilt`, `profile_step` and `profile_down` prove the exponential comparison and downward step test from a continuous profile decreasing up to a cutoff and strictly below threshold afterwards. `envelope` proves the interior test when the convex derivative starts nonpositive. | Map-to-profile identity, integrability, exact elliptic formulas, all profile estimates and the computer-assisted inequalities. |
+| 14.15 through 14.17 | These remain written arguments. | In particular the uniform bounded remainder in 14.17 has no Lean proof here. |
+
+The index in `profile_down` and `one_simple` starts at zero. Index j there represents half-perimeter j + 1. For the paper take w(j,x) = (j+1) exp(−(j+1)x), c(j) = (j+1)/(j+2). To use `one_simple`, supply the unnormalized weighted score with weights, their logarithmic slopes and the positive cost from differentiating the moving level. The theorem requires derivative data only at zeros and continuity on the open interval.
+
 ## Stage 7 · 21 December 2026
 
 Target the fifth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*, TeX SHA-256 `ad818ddd0a30957c1ca6478b3ced6e7588e2099674316174e658c42237d29175`. The [report](verification.txt) has SHA-256 `71e4d13bf4d3534a4330d1dae541efeafb70821c8ce5d30a2a5581cbd2231534`. Stage 6 pins the preceding draft. The discrete entropy comparison is specific to this paper.

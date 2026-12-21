@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 # (named theorems, definitions, typed examples)
 COUNTS = {
+    "Uniqueness": (15, 0, 0), "UniquenessChecks": (0, 0, 10),
     "Crossing": (17, 4, 0), "CrossingChecks": (0, 0, 13),
     "Reversal": (16, 0, 0), "ReversalChecks": (0, 0, 11),
     "Perimeter": (12, 0, 0), "PerimeterChecks": (0, 0, 10),

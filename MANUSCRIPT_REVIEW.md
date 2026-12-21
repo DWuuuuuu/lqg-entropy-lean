@@ -1,5 +1,11 @@
 # Manuscript review
 
+## Stage 8 · 21 December 2026
+
+The sign of the perimeter increment is an assertion about adjacent boundary half-perimeters at fixed loop parameter, for the unpointed ensemble with one address for each stopped gasket. The auxiliary score instead uses a pointed first split. Reversing this distinction changes the problem.
+
+The paper now treats the two endpoint scales analytically and global uniqueness by a continuous comparison with separate interval estimates. A normal approximation alone would miss the sign because the reversal occurs before the Gaussian window. A finite list of downward steps cannot establish the global criterion. The transfer in [Uniqueness](Uniqueness.lean) works for all integer indices, provided the profile bounds and identities hold. Certification of those hypotheses, including the continuous parameter ranges, remains outside Lean.
+
 ## Stage 7 · 21 December 2026
 
 The first increasing depth has two distinct inputs. The coefficient test concerns the whole-map pointed split. Its sign is reversed after unpointing and taking the adjacent perimeter difference. The fifth draft keeps the forward difference outside the normalization and tracks the discrete cell error before Mellin inversion. The subtracted solution in Proposition 14.5 is essential, since the unsubtracted leading power fails absolute summability against the dual weight.

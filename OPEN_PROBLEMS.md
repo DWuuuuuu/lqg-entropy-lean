@@ -1,6 +1,12 @@
 # Open problems and formalization queue
 
-## Stage 7 · 21 December 2026
+## Stage 8 · 21 December 2026
+
+* The sixth draft proposes a computer-assisted proof of global uniqueness for the grouped model. Independently audit the elliptic continuation and directed interval bounds. Formalize those inputs before treating the full assertion as checked by Lean.
+* The upper and lower endpoint laws concern iterated limits. Determine what control survives for a parameter varying with perimeter. At fixed parameter, investigate the exceptional rounding window and exact ties.
+* The quantitative uniform split formula has a bounded remainder after subtraction of the full geometric correction and the logarithmic gasket term. Determine whether this remainder has a limit uniformly near the two endpoints.
+
+## Historical Stage 7 · 21 December 2026
 
 * Determine uniqueness on the full open parameter interval. Proposition 14.12 reduces a sufficient condition to downward steps of the centered discrete source. An effective last possible step and rigorous enclosures on the preceding indices would be useful.
 * For formal verification, prioritize the passage from the regularized coefficient with uniform derivative control to one simple zero. The infinite series itself has a checked unique zero in [Crossing](Crossing.lean).

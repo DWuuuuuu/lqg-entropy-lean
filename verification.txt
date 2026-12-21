@@ -1,4 +1,4 @@
-PASS | 173 theorems, 19 definitions incl. structures, 113 examples, 22 modules replayed
+PASS | 188 theorems, 19 definitions incl. structures, 123 examples, 24 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
@@ -196,6 +196,21 @@ Axioms
 'TriangleRefinements.barrier_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleRefinements.upper_detuning' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleRefinements.wick_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.profile_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.score_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.normalized_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.stable_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.downward_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.no_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.profile_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniqueness.one_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Kernel replay
 replaying Beyond
@@ -220,6 +235,8 @@ replaying StageChecks
 replaying SurfaceChecks
 replaying SurfaceEntropy
 replaying TriangleRefinements
+replaying Uniqueness
+replaying UniquenessChecks
 
 Statement inventory
 Beyond.half_strip {x : ℝ} (hx : Real.sin x ≠ 0) : Real.sin (2 * x) / 2 / Real.sin x = Real.cos x
@@ -793,6 +810,62 @@ TriangleRefinements.upper_detuning (x e : ℝ) :
   1 + x - 2 * x * e - (1 + x) * (1 - (1 + x) * e + x * e ^ 2) = e * (1 + x ^ 2 - x * (1 + x) * e)
 TriangleRefinements.wick_exponent (a w t r : ℝ) (ha : a ^ 2 = 1 / 2) :
   -(a ^ 2 + w ^ 2) * t + (2 * a * r - (a ^ 2 - w ^ 2) * t) = 2 * a * r - t
+Uniqueness.positive_tail {f : ℝ → ℝ} {a : ℝ} (ha : 0 < a)
+  (hi : MeasureTheory.IntegrableOn f (Set.Ioi 0) MeasureTheory.volume) (hn : ∀ (x : ℝ), 0 < x → 0 ≤ f x)
+  (hp : ∀ (x : ℝ), a < x → 0 < f x) : 0 < ∫ (x : ℝ) in Set.Ioi 0, f x
+Uniqueness.tilt {g : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hi : MeasureTheory.IntegrableOn g (Set.Ioi 0) MeasureTheory.volume)
+  (hj : MeasureTheory.IntegrableOn (fun x => Real.exp (-x) * g x) (Set.Ioi 0) MeasureTheory.volume)
+  (hz : ∫ (x : ℝ) in Set.Ioi 0, g x = 0) (hl : ∀ (x : ℝ), 0 < x → x < c → 0 ≤ g x) (hr : ∀ (x : ℝ), c < x → g x < 0) :
+  0 < ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-x) * g x
+Uniqueness.profile_step {D w : ℝ → ℝ} {a L : ℝ} (ha : 0 < a) (hd : ContinuousOn D (Set.Ioi 0))
+  (hm : StrictAntiOn D (Set.Ioc 0 a)) (ht : ∀ (x : ℝ), a ≤ x → D x < L) (hw : ∀ (x : ℝ), 0 < x → 0 < w x)
+  (hi : MeasureTheory.IntegrableOn (fun x => w x * (D x - L)) (Set.Ioi 0) MeasureTheory.volume)
+  (hj : MeasureTheory.IntegrableOn (fun x => Real.exp (-x) * (w x * (D x - L))) (Set.Ioi 0) MeasureTheory.volume)
+  (hz : ∫ (x : ℝ) in Set.Ioi 0, w x * (D x - L) = 0) : 0 < ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-x) * (w x * (D x - L))
+Uniqueness.above {u : ℕ → ℝ} {T L : ℝ} (hT : T < L) (h : ∀ (j : ℕ), u (j + 1) < u j → u j ≤ T) {k : ℕ} (hk : L < u k)
+  (i : ℕ) : k ≤ i → L < u i
+Uniqueness.score_slope {u w r : ℕ → ℝ} {T L A cost : ℝ} (hT : T < L) (h : ∀ (j : ℕ), u (j + 1) < u j → u j ≤ T)
+  (hw : ∀ (j : ℕ), 0 ≤ w j) (hr : Antitone r) (he : ∃ j, L < u j) (h0 : HasSum (fun j => w j * (u j - L)) 0)
+  (hs : HasSum (fun j => r j * (w j * (u j - L))) A) (hc : 0 < cost) : A - cost < 0
+Uniqueness.ratio_step {f : ℝ → ℝ} {x d B C : ℝ} (A : ℝ) (hf : HasDerivAt f d x) (hp : 0 < f x) (hd : 0 < d) (hb : 0 ≤ B)
+  (hc : 0 < C) : 0 < deriv (fun y => (A + y - B / f y) / C) x
+Uniqueness.absorb {s e a r : ℝ} (hs : 0 ≤ s) (ha : a ≤ 1 / 2) (hr : r ≤ 1 / 4) (h : s ≤ e + (a + r) * s) : s ≤ 4 * e
+Uniqueness.normalized_error {d m a t C e : ℝ} (hm : d ≤ m) (hd : 0 < d) (ha : 0 ≤ a) (ht : 0 ≤ t) (hc : 0 ≤ C)
+  (he : |e| ≤ C * t) (hb : a ≤ d) : |e * a / m| ≤ C * t
+Uniqueness.stable_zero {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b)) (ha : f a < 0)
+  (hb : 0 < f b) (hd : ∀ x ∈ Set.Ioo a b, 0 < deriv f x) : ∃! x, x ∈ Set.Ioo a b ∧ f x = 0 ∧ deriv f x ≠ 0
+Uniqueness.downward_cut {x w : ℕ → ℝ} {l u : ℕ} (hlu : l ≤ u) (hl : 0 < x l) (hu : x u < 0)
+  (hw : ∀ i ∈ Set.Icc l u, 0 < w i) (hd : ∀ (i : ℕ), l ≤ i → i < u → w (i + 1) * x (i + 1) < w i * x i) :
+  ∃ k ∈ Set.Ioc l u, (∀ i ∈ Set.Icc l u, x i < 0 ↔ k ≤ i) ∧ ∀ i ∈ Set.Icc l u, x i = 0 → k = i + 1
+Uniqueness.no_second {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y) (hc : ContinuousOn f (Set.Icc x y)) (hx : f x = 0)
+  (hy : f y = 0) (hd : ∀ u ∈ Set.Icc x y, f u = 0 → ∃ d < 0, HasDerivAt f d u) : False
+Uniqueness.half_mass {β M B : ℝ} (hb : β ≤ 1 / 2) (hp : 0 < M) (h : B ≤ β / (2 * (1 - β)) * M) : B / M ≤ 1 / 2
+Uniqueness.envelope {f r : ℝ → ℝ} {W : ℝ}
+  (hf : ∀ (a b : ℝ), 0 ≤ a → a < b → b ≤ W → ∃ x ∈ Set.Ioo a b, f b - f a = r x * (b - a))
+  (hr : ConvexOn ℝ (Set.Icc 0 W) r) (h0 : r 0 ≤ 0) (hl : f 0 < 0) (hu : f W < 0) (z : ℝ) : z ∈ Set.Icc 0 W → f z < 0
+Uniqueness.profile_down {D : ℝ → ℝ} {w : ℕ → ℝ → ℝ} {u c : ℕ → ℝ} {a T : ℝ} (ha : 0 < a)
+  (hd : ContinuousOn D (Set.Ioi 0)) (hm : StrictAntiOn D (Set.Ioc 0 a)) (ht : ∀ (x : ℝ), a ≤ x → D x < T)
+  (hw : ∀ (j : ℕ) (x : ℝ), 0 < x → 0 < w j x) (hc : ∀ (j : ℕ), 0 < c j)
+  (hi : ∀ (j : ℕ), MeasureTheory.IntegrableOn (fun x => w j x * (D x - u j)) (Set.Ioi 0) MeasureTheory.volume)
+  (hj :
+    ∀ (j : ℕ),
+      MeasureTheory.IntegrableOn (fun x => Real.exp (-x) * (w j x * (D x - u j))) (Set.Ioi 0) MeasureTheory.volume)
+  (hz : ∀ (j : ℕ), ∫ (x : ℝ) in Set.Ioi 0, w j x * (D x - u j) = 0)
+  (hn : ∀ (j : ℕ), ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-x) * (w j x * (D x - u j)) = c j * (u (j + 1) - u j)) (j : ℕ) :
+  u (j + 1) < u j → u j ≤ T
+Uniqueness.one_simple {u : ℕ → ℝ} {T a b : ℝ} {F : ℝ → ℝ} (down : ∀ (j : ℕ), u (j + 1) < u j → u j ≤ T)
+  (hc : ContinuousOn F (Set.Ioo a b)) (he : ∃ x ∈ Set.Ioo a b, F x = 0)
+  (ht :
+    ∀ s ∈ Set.Ioo a b,
+      F s = 0 →
+        ∃ w r L A cost,
+          T < L ∧
+            (∀ (j : ℕ), 0 ≤ w j) ∧
+              Antitone r ∧
+                (∃ j, L < u j) ∧
+                  HasSum (fun j => w j * (u j - L)) 0 ∧
+                    HasSum (fun j => r j * (w j * (u j - L))) A ∧ 0 < cost ∧ HasDerivAt F (A - cost) s) :
+  (∃! x, x ∈ Set.Ioo a b ∧ F x = 0) ∧ ∀ x ∈ Set.Ioo a b, F x = 0 → deriv F x < 0
 
 SHA-256 inputs
 99116ddee06d6097073a0c9bc04bef5b607a9ce8918f3332ad9c91455d56a597  Beyond.lean
@@ -817,7 +890,9 @@ ed9af230959ebb7f9ee60d04aafd2a574ba2cf6cd9d8beb4c0272635eb17cd64  StageChecks.le
 aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.lean
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
+fb5a808833538c55155c9ae176afc95631cdb56e8aa0c2286c02d32f6a143f70  Uniqueness.lean
+b51eea793d1f999c84f36089227bf01b8b006ab1042d0997b01abe67e649ce93  UniquenessChecks.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-423f159ee3c2897d053725b0a85ab77a129af6bacd5637586ed79842ed9d088b  lakefile.toml
+f9273f9d2a2c61fa1f5a1b89b8aaa87523315c35f85b5e7faf422ec52fb0d3fa  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-e8ce60c7bbbe136712287651ff602566dc19669ccb31f9733fbe3b4d903aeddd  verify.py
+3566ec334e8f12b8960ed5d64e04773b6b816112158e9ded452a1245aae67463  verify.py

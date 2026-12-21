@@ -1,6 +1,6 @@
 name = "QuantumSurfaceEntropy"
-version = "0.7.0"
-defaultTargets = ["LQGEntropy", "TriangleRefinements", "EntropyBridges", "Checks", "ReviewChecks", "Examples", "SurfaceEntropy", "DistancePair", "SurfaceChecks", "DiskReview", "Beyond", "StageChecks", "Exploration", "ExplorationChecks", "MapSize", "MapSizeChecks", "Perimeter", "PerimeterChecks", "Reversal", "ReversalChecks", "Crossing", "CrossingChecks"]
+version = "0.8.0"
+defaultTargets = ["LQGEntropy", "TriangleRefinements", "EntropyBridges", "Checks", "ReviewChecks", "Examples", "SurfaceEntropy", "DistancePair", "SurfaceChecks", "DiskReview", "Beyond", "StageChecks", "Exploration", "ExplorationChecks", "MapSize", "MapSizeChecks", "Perimeter", "PerimeterChecks", "Reversal", "ReversalChecks", "Crossing", "CrossingChecks", "Uniqueness", "UniquenessChecks"]
 
 [[require]]
 name = "mathlib"
@@ -72,3 +72,9 @@ name = "Crossing"
 
 [[lean_lib]]
 name = "CrossingChecks"
+
+[[lean_lib]]
+name = "Uniqueness"
+
+[[lean_lib]]
+name = "UniquenessChecks"

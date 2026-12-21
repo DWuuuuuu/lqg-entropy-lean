@@ -32,3 +32,5 @@
 !/ReversalChecks.lean
 !/Crossing.lean
 !/CrossingChecks.lean
+!/Uniqueness.lean
+!/UniquenessChecks.lean

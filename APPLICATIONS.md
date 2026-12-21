@@ -1,5 +1,11 @@
 # Applications of the checked results
 
+## Stage 8 · 21 December 2026
+
+1. A centered exponential average with a decreasing profile above a fixed level cannot step down from that level. The formal proof even allows a nonmonotone tail below the level. This avoids an index cutoff for the discrete comparison.
+2. The sign test for a weighted score uses the negative term from differentiating the moving level. This makes weak monotonicity of the logarithmic slopes sufficient. The formal proof works with convergent infinite sums.
+3. The envelope test rules out positive interior excursions from negative endpoints when the derivative is convex and initially nonpositive. The mean-value identity is supplied as a hypothesis.
+
 ## Stage 7 · 21 December 2026
 
 1. Theorem 14.9 compares the first increasing depth with the transition depth near the upper endpoint. The checked series evaluation identifies the only candidate, and `Crossing.half_depth` turns convergence of the rescaled zero into the limiting fraction. This avoids numerical root finding for the limiting equation.
