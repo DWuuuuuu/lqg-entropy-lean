@@ -19,3 +19,6 @@
 !/SurfaceEntropy.lean
 !/DistancePair.lean
 !/SurfaceChecks.lean
+!/DiskReview.lean
+!/Beyond.lean
+!/StageChecks.lean

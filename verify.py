@@ -13,6 +13,7 @@ COUNTS = {
     "LQGEntropy": (36, 9, 0), "TriangleRefinements": (11, 0, 0),
     "SurfaceEntropy": (9, 1, 0), "DistancePair": (15, 5, 0),
     "SurfaceChecks": (0, 0, 8),
+    "DiskReview": (10, 0, 0), "Beyond": (9, 0, 0), "StageChecks": (0, 0, 8),
     "EntropyBridges": (11, 0, 0), "Checks": (0, 0, 19),
     "ReviewChecks": (0, 0, 12), "Examples": (0, 0, 11),
 }
@@ -64,7 +65,22 @@ def main():
     ensure(Counter(seen) == Counter(names), "Incomplete audit")
     print("Axiom audit passed for", len(names), "named declarations", flush=True)
     statements = probe("".join(("#check " if k == "theorem" else "#print ") + n + "\n" for k,n in decls))
-    replay = run("lake", "env", "leanchecker", "--verbose", *COUNTS)
+    lib = ROOT / ".lake/build/lib/lean"
+    built = {f.relative_to(lib).as_posix() for f in lib.rglob("*.olean")}
+    ensure(built == {m+".olean" for m in COUNTS}, "Unexpected project module set")
+    # The compiler's LeanChecker, with an explicit inventory instead of a package walk.
+    if "--replay-cli" in sys.argv:
+        replay = run("lake", "env", "leanchecker", "--verbose", *COUNTS)
+    else:
+        driver = """import LeanChecker
+open Lean
+#eval show IO Unit from do
+  for mod in """ + json.dumps(list(COUNTS)) + """ do
+    let n := mod.toName
+    replayFromImports n
+    IO.println s!"replaying {n}"
+"""
+        replay = run("lake", "env", "lean", "-DwarningAsError=true", "--stdin", source=driver)
     ensure(Counter(replay.splitlines()) == Counter("replaying "+m for m in COUNTS),
            "Unexpected kernel replay\n"+replay[:1500])
     th, defs, tests = map(sum,zip(*COUNTS.values()))

@@ -1,9 +1,28 @@
-PASS | 82 theorems, 15 definitions incl. structures, 50 examples, 9 modules replayed
+PASS | 101 theorems, 15 definitions incl. structures, 58 examples, 12 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
 
 Axioms
+'Beyond.half_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.loss_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.free_arc_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.barrier_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.level_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.small_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.bead_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.pick_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.radius_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.simple_zeros_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.minor_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.rank_failure_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.bump_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.cut_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.division_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.projected_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.band_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskReview.band_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistancePair.Kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistancePair.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistancePair.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -103,17 +122,86 @@ Axioms
 'TriangleRefinements.wick_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Kernel replay
+replaying Beyond
 replaying Checks
+replaying DiskReview
 replaying DistancePair
 replaying EntropyBridges
 replaying Examples
 replaying LQGEntropy
 replaying ReviewChecks
+replaying StageChecks
 replaying SurfaceChecks
 replaying SurfaceEntropy
 replaying TriangleRefinements
 
 Statement inventory
+Beyond.half_strip {x : ℝ} (hx : Real.sin x ≠ 0) : Real.sin (2 * x) / 2 / Real.sin x = Real.cos x
+Beyond.loss_telescope {d u v : ℝ} (hd : 0 < d) (hu : 0 < u) (hv : 0 < v) :
+  Real.log (d / u) + Real.log (u / v) = Real.log (d / v)
+Beyond.free_arc_margin {k p : ℝ} (hk : 0 < k) (hp : 1 / 2 < p) (hq : p < 2 / k) : 1 < (2 + k / 2) * p - k * p ^ 2
+Beyond.threshold (z b : ℝ) : (Summable fun n => ↑n ^ (z + b - 1 / 2)) ↔ z < -1 / 2 - b
+Beyond.barrier_summable.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {w : ℕ → ℝ}
+  (hw : ∀ (n : ℕ), 0 ≤ w n) (hs : Summable w) {X : ℕ → Ω → ℝ} (hx : ∀ (n : ℕ), Measurable (X n))
+  (hp : ∀ (n : ℕ) (x : Ω), 0 ≤ X n x) {A : ℕ → Set Ω} (ha : ∀ (j : ℕ), MeasurableSet (A j))
+  (hc : ∀ᵐ (x : Ω) ∂μ, ∃ j, x ∈ A j)
+  (hb : ∀ (j : ℕ), ∃ c, ∀ (n : ℕ), ∫⁻ (x : Ω) in A j, ENNReal.ofReal (X n x) ∂μ ≤ ENNReal.ofReal c) :
+  ∀ᵐ (x : Ω) ∂μ, Summable fun n => w n * X n x
+Beyond.level_criterion.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] (z b : ℝ) {X : ℕ → Ω → ℝ} (hx : ∀ (n : ℕ), Measurable (X n))
+  (hp : ∀ (n : ℕ) (x : Ω), 0 ≤ X n x) {A : ℕ → Set Ω} (ha : ∀ (j : ℕ), MeasurableSet (A j))
+  (hc : ∀ᵐ (x : Ω) ∂μ, ∃ j, x ∈ A j)
+  (hb : ∀ (j : ℕ), ∃ c, ∀ (n : ℕ), ∫⁻ (x : Ω) in A j, ENNReal.ofReal (X n x) ∂μ ≤ ENNReal.ofReal c)
+  (hq : ∀ (δ : ℝ), 0 < δ → ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, μ.real {x | X n x < c} ≤ δ) :
+  ∀ᵐ (x : Ω) ∂μ, (Summable fun n => ↑n ^ (z + b - 1 / 2) * X n x) ↔ z < -1 / 2 - b
+Beyond.small_power {x a : ℝ} (hx : 0 < x) (ha : 0 < a) : x * -Real.log x ≤ x ^ (1 - a) / a
+Beyond.bead_summable {p : ℕ → ℝ} (hp : ∀ (i : ℕ), 0 < p i) (hu : ∀ (i : ℕ), p i ≤ 1) {a : ℝ} (ha : 0 < a)
+  (hs : Summable fun i => p i ^ (1 - a)) : Summable fun i => p i * -Real.log (p i)
+Beyond.pick_gain.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {B D : Ω → ℝ} (hb : ∀ᵐ (x : Ω) ∂μ, 0 < B x)
+  (hd : ∀ᵐ (x : Ω) ∂μ, 0 < D x ∧ D x < 1) (hi : MeasureTheory.Integrable (fun x => -Real.log (B x)) μ)
+  (hj : MeasureTheory.Integrable (fun x => -Real.log (D x)) μ) :
+  ∫ (x : Ω), -Real.log (B x) ∂μ < ∫ (x : Ω), -Real.log (B x * D x) ∂μ
+DiskReview.radius_slope {a : ℝ} (h : Real.cos a ≠ 0) :
+  HasDerivAt (fun q => Real.cos a / Real.cos (a - Real.pi * (2 * q))) (-(2 * Real.pi * Real.tan a)) 1
+DiskReview.simple_zeros_countable (f : ℝ → ℝ) : {x | f x = 0 ∧ ∃ d, d ≠ 0 ∧ HasDerivAt f d x}.Countable
+DiskReview.minor_derivative {M Z : ℝ → ℝ} {x γ b e : ℝ} (c k : ℝ) (hm : HasDerivAt M (γ * b) x)
+  (hz : HasDerivAt Z (γ * (e + b)) x) : HasDerivAt (fun t => Z t * c - M t * k) (γ * (e * c - b * k + b * c)) x
+DiskReview.rank_failure_null.{u_1} {Y : Type u_1} [MeasurableSpace Y] (ν : MeasureTheory.Measure Y) (U V : Y × ℝ → ℝ)
+  (hU : Measurable U) (hV : Measurable V)
+  (h : ∀ (y : Y) (t : ℝ), V (y, t) = 0 → ∃ d, 0 < d ∧ HasDerivAt (fun s => U (y, s)) d t) :
+  ∀ᵐ (z : Y × ℝ) ∂ν.prod MeasureTheory.volume, ¬(U z = 0 ∧ V z = 0)
+DiskReview.bump_rank.{u_1} {Y : Type u_1} [MeasurableSpace Y] (ν : MeasureTheory.Measure Y) (M Z B E : Y × ℝ → ℝ)
+  (c k : Y → ℝ) {γ : ℝ} (hg : 0 < γ) (hM : Measurable M) (hZ : Measurable Z) (hB : Measurable B) (hE : Measurable E)
+  (hc : Measurable c) (hk : Measurable k) (hb : ∀ (z : Y × ℝ), 0 < B z) (hp : ∀ (y : Y), 0 < c y)
+  (dm : ∀ (y : Y) (t : ℝ), HasDerivAt (fun s => M (y, s)) (γ * B (y, t)) t)
+  (dz : ∀ (y : Y) (t : ℝ), HasDerivAt (fun s => Z (y, s)) (γ * (E (y, t) + B (y, t))) t) :
+  ∀ᵐ (z : Y × ℝ) ∂ν.prod MeasureTheory.volume, ¬(Z z * c z.1 - M z * k z.1 = 0 ∧ E z * c z.1 - B z * k z.1 = 0)
+DiskReview.cut_projection.{u_1} {Ω : Type u_1} [m₀ : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (hm : m ≤ m₀) {X T R D : Ω → ℝ}
+  (hT : MeasureTheory.StronglyMeasurable T) (ht : MeasureTheory.Integrable T μ) (hr : MeasureTheory.Integrable R μ)
+  (hd : MeasureTheory.Integrable D μ) (h : X =ᵐ[μ] T + R - D) (hc : μ[R | m] =ᵐ[μ] 0) : μ[X | m] - T =ᵐ[μ] -μ[D | m]
+DiskReview.division_bound.{u_1} {Ω : Type u_1} [m₀ : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {p q : ℝ}
+  (hpq : p.HolderConjugate q) {Y I : Ω → ℝ} (hy : MeasureTheory.MemLp Y (ENNReal.ofReal p) μ)
+  (hi : MeasureTheory.MemLp I (ENNReal.ofReal q) μ) :
+  ∫ (x : Ω), |Y x * I x| ∂μ ≤ (∫ (x : Ω), |Y x| ^ p ∂μ) ^ (1 / p) * (∫ (x : Ω), |I x| ^ q ∂μ) ^ (1 / q)
+DiskReview.projected_reconstruction.{u_1} {Ω : Type u_1} [m₀ : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {m : MeasurableSpace Ω} (hm : m ≤ m₀) {X R Y : ℕ → Ω → ℝ} {T I : Ω → ℝ}
+  {C r p q : ℝ} (hpq : p.HolderConjugate q) (hp : 0 < p) (hC : 0 ≤ C) (hr : 0 ≤ r) (hr1 : r < 1)
+  (hT : MeasureTheory.StronglyMeasurable T) (ht : MeasureTheory.Integrable T μ)
+  (hi : MeasureTheory.MemLp I (ENNReal.ofReal q) μ) (hy : ∀ (n : ℕ), MeasureTheory.MemLp (Y n) (ENNReal.ofReal p) μ)
+  (hd : ∀ (n : ℕ), MeasureTheory.Integrable (Y n * I) μ) (hu : ∀ (n : ℕ), MeasureTheory.Integrable (R n) μ)
+  (hc : ∀ (n : ℕ), μ[R n | m] =ᵐ[μ] 0) (hcut : ∀ (n : ℕ), X n =ᵐ[μ] T + R n - Y n * I)
+  (hb : ∀ (n : ℕ), ∫ (x : Ω), |Y n x| ^ p ∂μ ≤ C * r ^ n) :
+  Filter.Tendsto (fun n => ∫ (x : Ω), |μ[X n | m] x - T x| ∂μ) Filter.atTop (nhds 0) ∧
+    ∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => μ[X n | m] x) Filter.atTop (nhds (T x))
+DiskReview.band_mass.{u_2} {ι : Type u_2} (I : Finset ι) (w : ι → ℝ) (j t : ℝ) (ht : Real.exp j ≤ |t|)
+  (hw : ∀ i ∈ I, Real.exp (-7 * j / 4) ≤ w i) (hs : Real.exp (-j / 8) ≤ ∑ i ∈ I, w i) :
+  Real.exp (j / 8) ≤ ∑ i ∈ I, (t * w i) ^ 2
+DiskReview.band_decay.{u_2} {ι : Type u_2} (I : Finset ι) (w a : ι → ℝ) (j t c : ℝ) (ht : Real.exp j ≤ |t|)
+  (hw : ∀ i ∈ I, Real.exp (-7 * j / 4) ≤ w i) (hs : Real.exp (-j / 8) ≤ ∑ i ∈ I, w i) (hc : 0 < c)
+  (ha : ∀ i ∈ I, 0 ≤ a i) (hb : ∀ i ∈ I, a i ≤ Real.exp (-c * (t * w i) ^ 2)) :
+  ∏ i ∈ I, a i ≤ Real.exp (-c * Real.exp (j / 8))
 structure DistancePair.Kernel.{u_1} {X : Type u_1} [MeasurableSpace X] (k : X × X → ℝ) : Prop
 number of parameters: 3
 fields:
@@ -419,16 +507,19 @@ TriangleRefinements.wick_exponent (a w t r : ℝ) (ha : a ^ 2 = 1 / 2) :
   -(a ^ 2 + w ^ 2) * t + (2 * a * r - (a ^ 2 - w ^ 2) * t) = 2 * a * r - t
 
 SHA-256 inputs
+99116ddee06d6097073a0c9bc04bef5b607a9ce8918f3332ad9c91455d56a597  Beyond.lean
 722de5d90f34cb429227caf5b4e12c144892e7cf731d40a15cc573eb8eb82d3f  Checks.lean
+18b389e825917ce892183c0d0de3bdcd02d3304d1c8742f58ce422e92faa3952  DiskReview.lean
 6f5dd9971cc140e03ec62fb68d69b2b9ea710e8d30f918eea8d110c60a40b05a  DistancePair.lean
 1df96a13dc752d48572fe5533b512add788cb5beb5777f1dd4070c6d592beca3  EntropyBridges.lean
 6d843be0fea6ec45a30593ed70b39950a4d67d5b52803672486bf7880decb553  Examples.lean
 236861a0d64637d5feda08bb85e9c0dd02f7d72b8baf620328815054cc5ea726  LQGEntropy.lean
 b804a1641c99c606d05a0ff582d1efc4d19b50ca5c3cf95aa9a28c57e47e7549  ReviewChecks.lean
+ed9af230959ebb7f9ee60d04aafd2a574ba2cf6cd9d8beb4c0272635eb17cd64  StageChecks.lean
 aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.lean
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-a5074569890c2c5069a8a5fe968fbd45858e2d3eec9bd76cdad968604745a6eb  lakefile.toml
+fc6cd8e170465b390fde9e247f5659cc98ce490493347f8a0059dd2a691ac41a  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-8fe47df84c929e826db5bf48d448b3bab1c0cef755fedf8f676cb4a0889c6343  verify.py
+75b15221f882588e222e8b5ec4e9835df603067346d9720f66825c6ad3c4e5f3  verify.py

@@ -1,6 +1,6 @@
 name = "QuantumSurfaceEntropy"
-version = "0.1.0"
-defaultTargets = ["LQGEntropy", "TriangleRefinements", "EntropyBridges", "Checks", "ReviewChecks", "Examples", "SurfaceEntropy", "DistancePair", "SurfaceChecks"]
+version = "0.2.0"
+defaultTargets = ["LQGEntropy", "TriangleRefinements", "EntropyBridges", "Checks", "ReviewChecks", "Examples", "SurfaceEntropy", "DistancePair", "SurfaceChecks", "DiskReview", "Beyond", "StageChecks"]
 
 [[require]]
 name = "mathlib"
@@ -33,3 +33,12 @@ name = "DistancePair"
 
 [[lean_lib]]
 name = "SurfaceChecks"
+
+[[lean_lib]]
+name = "DiskReview"
+
+[[lean_lib]]
+name = "Beyond"
+
+[[lean_lib]]
+name = "StageChecks"
