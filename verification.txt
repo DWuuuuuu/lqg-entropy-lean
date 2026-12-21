@@ -1,4 +1,4 @@
-PASS | 128 theorems, 15 definitions incl. structures, 79 examples, 16 modules replayed
+PASS | 140 theorems, 15 definitions incl. structures, 89 examples, 18 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
@@ -126,6 +126,18 @@ Axioms
 'MapSize.terminal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MapSize.complementary_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MapSize.centered_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.centered_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.weighted_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.split_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.window_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.shared_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.correction_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.endpoint_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.positive_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.contraction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.sign_of_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perimeter.fixed_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SurfaceEntropy.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,6 +172,8 @@ replaying ExplorationChecks
 replaying LQGEntropy
 replaying MapSize
 replaying MapSizeChecks
+replaying Perimeter
+replaying PerimeterChecks
 replaying ReviewChecks
 replaying StageChecks
 replaying SurfaceChecks
@@ -547,6 +561,39 @@ MapSize.complementary_gains {P K F : ℕ → ℝ} (hp : Filter.Tendsto (fun i =>
   Filter.Tendsto (fun i => P i + K i) Filter.atTop (nhds 1)
 MapSize.centered_reversal {K F : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hF : ∀ᶠ (i : ℕ) in Filter.atTop, δ ≤ F i)
   (hk : Filter.Tendsto (fun i => K i - (1 - F i)) Filter.atTop (nhds 0)) : ∀ᶠ (i : ℕ) in Filter.atTop, K i < 1
+Perimeter.centered_limit {U Z J D F : ℕ → ℝ} {u a l c b d x : ℝ} (hu : Filter.Tendsto U Filter.atTop (nhds u))
+  (hz : Filter.Tendsto Z Filter.atTop (nhds ((1 - x) * (a - l - c))))
+  (hj : Filter.Tendsto J Filter.atTop (nhds ((1 - x) * (u - a + c - b))))
+  (hd : Filter.Tendsto D Filter.atTop (nhds (x * d))) (hf : Filter.Tendsto F Filter.atTop (nhds x)) :
+  Filter.Tendsto (fun i => U i - b - Z i - J i - D i + b * F i) Filter.atTop (nhds ((1 - x) * l + x * (u - d)))
+Perimeter.weighted_counts {w h : ℕ → ℝ} (hn : ∀ (n : ℕ), 0 ≤ w n) (hw : ¬Summable w)
+  (hs : Summable fun i => w i * h i) :
+  Filter.Tendsto (fun n => (∑ i ∈ Finset.range n, w i * h i) / ∑ i ∈ Finset.range n, w i) Filter.atTop (nhds 0)
+Perimeter.split_means.{u_1} {ι : Type u_1} (s : Finset ι) {u v : ι → ℝ} {t : ℝ} (ht : 0 ≤ t) (hu : ∀ i ∈ s, 0 ≤ u i)
+  (hv : ∀ i ∈ s, 0 ≤ v i) (hc : ∀ i ∈ s, v i ≤ ∑ j ∈ s, u j) : ∑ i ∈ s, u i * v i ^ t ≤ (∑ i ∈ s, u i) ^ (1 + t)
+Perimeter.window_gain {h k c : ℕ → ℝ} {δ : ℝ} (hd : 0 < δ) (hl : ∀ᶠ (n : ℕ) in Filter.atTop, δ ≤ c n)
+  (he : Filter.Tendsto (fun n => ↑n * (k n - h n) - c n) Filter.atTop (nhds 0)) : ∀ᶠ (n : ℕ) in Filter.atTop, h n < k n
+Perimeter.shared_prefix.{u_1} {E : Type u_1} [PseudoMetricSpace E] {a b : ℕ → E} {u v : ℕ → ℕ → E}
+  (ha : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (j : ℕ) (n : ℕ) in Filter.atTop, dist (a n) (u j n) < ε)
+  (hb : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (j : ℕ) (n : ℕ) in Filter.atTop, dist (b n) (v j n) < ε)
+  (h : ∀ (j : ℕ), Filter.Tendsto (fun n => dist (u j n) (v j n)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => dist (a n) (b n)) Filter.atTop (nhds 0)
+Perimeter.threshold {κ : ℝ} (hk : 0 < κ) : 3 / 2 - 4 / κ ≤ 1 - 2 * (3 / 2 - 4 / κ) ↔ κ ≤ 24 / 7
+Perimeter.correction_positive {x d : ℝ} (hx : 0 < x) (hu : x < 1) (hd : 0 < d) :
+  x ^ d < 2 / (2 + d) * ((1 - x ^ (2 + d)) / (1 - x ^ 2))
+Perimeter.endpoint_loss {M : ℝ} (hM : M < 35 / 18) : 0 < 5 / 3 - 4 * (1 / 2) / (2 + 1 / 3) * M
+Perimeter.positive_inverse.{u_1} {ι : Type u_1} (L : (ι → ℝ) → ι → ℝ) {r : ι → ℝ} {ε : ℝ} (hr : ∀ (i : ι), |r i| ≤ ε)
+  (hm : ∀ (a : ℝ), ((r ≤ fun x => a) → L r ≤ L fun x => a) ∧ ((fun x => a) ≤ r → (L fun x => a) ≤ L r))
+  (hc : ∀ (a : ℝ) (i : ι), L (fun x => a) i = a * L (fun x => 1) i) (i : ι) : |L r i| ≤ ε * L (fun x => 1) i
+Perimeter.contraction_error {M B u e : ℝ} (hb : B < M) (h : M * u ≤ B * u + e) : u ≤ e / (M - B)
+Perimeter.sign_of_slope {h : ℕ → ℝ} {H a : ℝ} (ha : 0 < a)
+  (hs : Filter.Tendsto (fun n => ↑n * (h (n + 1) - h n) / (h n - H)) Filter.atTop (nhds (-a))) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, h n < H ∧ h n < h (n + 1) ∨ H < h n ∧ h (n + 1) < h n
+Perimeter.fixed_bracket {h s : ℕ → ℝ} {H a c : ℝ} (ha : 0 < a) (hp : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < s n)
+  (he : Filter.Tendsto (fun n => (h n - H) / s n) Filter.atTop (nhds c))
+  (hs : Filter.Tendsto (fun n => ↑n * (h (n + 1) - h n) / (h n - H)) Filter.atTop (nhds (-a))) :
+  (c < 0 → ∀ᶠ (n : ℕ) in Filter.atTop, h n < h (n + 1) ∧ h (n + 1) < H) ∧
+    (0 < c → ∀ᶠ (n : ℕ) in Filter.atTop, H < h (n + 1) ∧ h (n + 1) < h n)
 def SurfaceEntropy.entropy : (ℝ → ℝ) → ℝ :=
 fun B => Real.log (B 1) - deriv B 1 / B 1
 SurfaceEntropy.product {B C : ℝ → ℝ} (hb : 0 < B 1) (hc : 0 < C 1) (db : DifferentiableAt ℝ B 1)
@@ -621,12 +668,14 @@ dcc71f86af0d780757cc3dcf1da3e4ee7e7164c52e90550c6ae9fe038a32f818  ExplorationChe
 236861a0d64637d5feda08bb85e9c0dd02f7d72b8baf620328815054cc5ea726  LQGEntropy.lean
 17279ede33d76ddb13792733f0be58a84dc306dc5dab36aa85f7d19d4e2e4cb0  MapSize.lean
 28781ea5f8d345df99753bdbbdde3fe8b23d1c318b99127c415d4d30eaac6f5d  MapSizeChecks.lean
+b32e29d8d6bdc930f3702450adcc1473ff5959c8289f7345bbcb9c0151a65730  Perimeter.lean
+78f37fb7bca05f4f510a4fcb2e2fe303c42f76f24d74c51828337a88d74cfac3  PerimeterChecks.lean
 b804a1641c99c606d05a0ff582d1efc4d19b50ca5c3cf95aa9a28c57e47e7549  ReviewChecks.lean
 ed9af230959ebb7f9ee60d04aafd2a574ba2cf6cd9d8beb4c0272635eb17cd64  StageChecks.lean
 aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.lean
 ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
 b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-4afc486f39fdfaa01009037ce2dacedcb8f0e32a47988f69cd27cf4e6818b6f6  lakefile.toml
+7f4c8bcab4bca21db34d0c52d950418b282e258d99bacd52f38cd24e5c0cac81  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-e3985c6adea7b4e9bcb6e5cd07d8d8cf6f849846ac481357088aecadb096433d  verify.py
+cc8e1f69edd1f6a66a270fb829fb3df8fb4ba8d02d583e0721cae155eb465cad  verify.py

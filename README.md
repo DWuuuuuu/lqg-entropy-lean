@@ -1,6 +1,8 @@
 # Entropy of quantum surfaces in Lean 4
 
-The current checkpoint, `stage-4`, adds [MapSize](MapSize.lean) and [13 typed examples](MapSizeChecks.lean). It checks parts of the second disk and planar-map draft, including the passage from comparisons at fixed ratios to adjacent increments, and a criterion for infinitely many decreases at exact vertex counts. See the [theorem-by-theorem record](LEAN_PROGRESS.md) for the required probabilistic estimates. The two full scaling theorems remain written mathematics.
+The current checkpoint, `stage-5`, adds [Perimeter](Perimeter.lean) and [ten typed examples](PerimeterChecks.lean). The new proofs cover the fixed-depth sign once the expansion is established, positivity of the kernel correction, the comparison at the equality of powers and several implications of the simultaneous and exact-count arguments. The [scope record](LEAN_PROGRESS.md) states which hypotheses still require mathematical proofs outside Lean.
+
+The preceding checkpoint, `stage-4`, adds [MapSize](MapSize.lean) and [13 typed examples](MapSizeChecks.lean). It checks parts of the second disk and planar-map draft, including the passage from comparisons at fixed ratios to adjacent increments, and a criterion for infinitely many decreases at exact vertex counts. See the [theorem-by-theorem record](LEAN_PROGRESS.md) for the required probabilistic estimates. The two full scaling theorems remain written mathematics.
 
 This repository tracks the parts of the entropy project checked in Lean. The first checkpoint, `stage-1`, brings three earlier sets of lemmas together with new work on the four-part paper *Entropy of quantum surfaces from cuts and marked points*.
 

@@ -1,5 +1,23 @@
 # Lean progress
 
+## Stage 5 · 21 December 2026
+
+The target is the third draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*, TeX SHA-256 `d456d19fbb841333727a08ad35ea745788750d08d4c9be6688cf59d148b12a52`. The [Lean report](verification.txt) has SHA-256 `d71502408d3aa01b61e23a030761581bd62b653dad3600830946aafed25372fd`. There is no counterpart of the fixed-depth sign comparison in the earlier thesis or welding paper. Stage 4 remains the record for the preceding edition.
+
+[Perimeter](Perimeter.lean) adds 12 named theorems and [PerimeterChecks](PerimeterChecks.lean) adds 10 typed examples. The full project has 140 named theorems, 14 definitions, one structure, 89 examples and 18 replayed modules. The axiom audit covers all 155 named declarations and permits only `propext`, `Classical.choice` and `Quot.sound`. A clean build with the pinned dependency cache and the workspace build produced identical reports.
+
+| Target | Checked in namespace Perimeter | Required inputs |
+|---|---|---|
+| 11.1 | `centered_limit` combines the scalar limits and cancels the pointed shift in the final centering. | This deterministic result can be used after a joint representation. It does not supply the probabilistic coupling, moment bounds or the limit law. |
+| 12.1 | `window_gain` gives a strict adjacent sign for a varying coefficient bounded below away from zero. | Supply the normalized increment estimate and lower bound. Stage 4 gives a separate secant estimate. |
+| 12.3 and (12.5) | `split_means` bounds the finite sum after conditional factorization and Jensen. `weighted_counts` gives the vanishing truncated mean under nonsummability of the ordinary weights and summability after weighting by entropy. | The actual moments, conditional Jensen estimate, tail and support statements remain external. Stage 4 derives the infinitely many decreases. |
+| 12.4 | `shared_prefix` compares two sequences in a pseudometric space under separate approximations and convergence to zero of each fixed pair distance. | Use an L1 distance for coupled variables. Supply the common initial segment, the fixed-depth difference bound and uniform integrability. |
+| 13.3 and 13.4 | `positive_inverse` uses order comparisons of the residual with constants and action on constants. `contraction_error` gives the deterministic supremum estimate. | Supply a positive resolvent on the indicated inputs, the analytic error bounds and strict contraction. No global inverse on arbitrary unbounded sequences is assumed. |
+| 13.5 | `correction_positive` proves the strict power comparison for all ratios in (0,1) using the exponential tangent. `endpoint_loss` checks the sign at equal exponents under the stated bound on M(0). | The endpoint value at ratio zero is elementary. Gamma estimates and the integral identification of M are in the article. |
+| 1.6, 13.1 and 13.7 | `threshold` puts the exponent crossover at 24/7. `sign_of_slope` and `fixed_bracket` convert the scaled difference and nonzero signed correction to actual adjacent inequalities. | Both asymptotic inputs, including control of the first difference, must be supplied. Apply twice with a common limit to compare the two stopping conventions. |
+
+The search included existing project declarations and the pinned Mathlib revision in the report. Checked the real exponential and power identities, [logarithmic tangent](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html), divergence of nonnegative partial sums, `Tendsto.div_atTop`, real power monotonicity and the metric convergence criterion. The examples include parameter values 3, 24/7 and 18/5 and both directions of the bracket. The model-dependent claims in the paper have not been formalized end to end.
+
 ## Stage 4 · 21 December 2026
 
 The cumulative build contains **128 named theorems, 14 definitions, one structure, 79 typed examples and 16 replayed modules**. The 17 new statements are in [MapSize](MapSize.lean) with [13 typed checks](MapSizeChecks.lean). The [verification report](verification.txt) gives the exact signatures.

@@ -26,3 +26,5 @@
 !/ExplorationChecks.lean
 !/MapSize.lean
 !/MapSizeChecks.lean
+!/Perimeter.lean
+!/PerimeterChecks.lean

@@ -1,5 +1,16 @@
 # Open problems and formalization queue
 
+## Stage 5 · 21 December 2026
+
+The fixed-depth question from Stage 4 now has a written solution for grouped addresses. The new formal statements check selected implications. The analytic estimates still need independent scrutiny.
+
+1. For parameters above 24/7 locate the depth at which the perimeter sign changes and test for uniqueness. An asymptotic for each fixed depth does not give a uniform crossover.
+2. Below 24/7 determine the first nonzero correction under singleton stopping. The logarithmic loss from grouping is absent.
+3. Prove or disprove ordinary convergence at every exact vertex count, beyond the weighted mean and the zero lower limit.
+4. In Lean, prioritize the integral comparison for the two critical powers, a quantitative Riemann-sum bound, and the positive inverse on the appropriate weighted sequence space.
+
+## Previous Questions
+
 ## Stage 4 · 21 December 2026
 
 1. At each **fixed** positive depth, determine the first nonzero term in the difference of unpointed means at consecutive half-perimeters. The written uniform leading term vanishes in this regime. It proves eventual strict increase inside and above the transition.

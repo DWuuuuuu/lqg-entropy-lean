@@ -1,5 +1,11 @@
 # Manuscript review
 
+## Stage 5 · 21 December 2026
+
+The third draft keeps Theorems 11.1, 12.1, 12.3 and Corollary 12.4. It spells out centering under pointing, inverse moments in the marked sum, the order of the two limits, and joint approximation at successive depths. Equation (12.5) is a weighted average at fixed boundary. It gives no pointwise limit at all exact vertex counts.
+
+The new Section 13 uses the [rigid critical resolvent](https://arxiv.org/abs/1106.0153) and the [one-point generating function](https://arxiv.org/abs/1809.02012). The significant analytic steps are the two-power discrete approximation in Lemma 13.3, the volume parameter in Lemma 13.4, the sign estimate in Lemma 13.5 and the control of scaled first differences. The formal record specifies what was encoded and which steps remain in the paper. This is an internal review. Neither the build nor the search establishes publication priority.
+
 ## Stage 4 · 21 December 2026
 
 The second edition of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps* retains the core numbering through Section 10. No parallel theorem in the earlier thesis or its welding companion supplies this discrete model. The [formal register](LEAN_PROGRESS.md) records the source digest.

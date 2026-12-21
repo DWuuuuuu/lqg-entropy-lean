@@ -1,5 +1,11 @@
 # Applications of the checked results
 
+## Stage 5 · 21 December 2026
+
+- The written fixed-depth law predicts opposite directions of approach to the disk mean on the two sides of 24/7. A convergence statement alone cannot give an adjacent comparison. The Lean result `fixed_bracket` requires the additional scaled difference limit.
+- At 24/7 recording a stopped gasket together versus recording each vertex gives opposite fixed-depth biases. The positive continuum correction and the grouped loss are separated in the proof.
+- The exact-count moment gap gives a vanishing truncated weighted mean. This consequence can be applied to any nonnegative sequence of weights with the two series properties in `weighted_counts`.
+
 ## Stage 4 · 21 December 2026
 
 - **Consecutive sizes.** For a sum of a smooth part and a remainder, `adjacent_from_secant` controls the discrepancy between the secant and the first step by the length times the second-difference bound plus twice the remainder's first-difference bound. `transfer_limit` handles the two limits. The estimate prevents treating a convergent ratio comparison alone as a proof of monotonicity.
