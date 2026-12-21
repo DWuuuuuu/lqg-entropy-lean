@@ -1,0 +1,29 @@
+# Entropy of quantum surfaces in Lean 4
+
+This repository tracks the parts of the entropy project checked in Lean. The first checkpoint, `stage-1`, brings three earlier sets of lemmas together with new work on the four-part paper *Entropy of quantum surfaces from cuts and marked points*.
+
+The main new formal result is [the sharp bound for a distance-weighted pair](DistancePair.lean). For two samples from the same probability, weight the pair by its distance and normalize. The expected log of the explicit joint-to-marginal density ratio is at most log 2. For a genuine metric and positive finite mean distance, equality holds exactly when two distinct points carry the whole base probability. See [a metric-space specialization](SurfaceChecks.lean).
+
+The [calculus and convergence module](SurfaceEntropy.lean) proves scaling, the product rule, finite refinement and convergence from a summable estimate. The estimate for a CLE disk, the construction of quantum surfaces and the limits for triangles are written research arguments outside this checkpoint.
+
+## Read the evidence
+
+- [Proof map and verification scope](LEAN_PROGRESS.md)
+- [Statement inventory, axiom report, kernel replay and input hashes](verification.txt)
+- [Manuscript checks and limitations](MANUSCRIPT_REVIEW.md)
+- [Applications](APPLICATIONS.md) and [open problems](OPEN_PROBLEMS.md)
+
+## Reproduce
+
+Use Python 3.9 or later, Git and Lean with Lake on the PATH. The [toolchain](lean-toolchain) and [dependency manifest](lake-manifest.json) pin the compiler and mathlib. After cloning, run these commands from the repository root.
+
+```sh
+lake exe cache get
+python3 verify.py --check
+```
+
+The first command populates the mathlib build cache on a new checkout. The verifier builds every declared target with warnings treated as errors, checks the mathlib checkout, audits named declarations, prints their statements and replays all project modules with Lean's kernel checker. The comparison ignores the compiler banner's architecture line. The script checks the compiler version separately. To produce a new record after reviewing changes, run `python3 verify.py` and inspect the diff.
+
+## Research workflow
+
+Draft a plan for review before starting a new direction. After approval, write the proof in the paper, audit its assumptions and normalization, and only then translate the sound statements. Document which hypotheses Lean still takes as inputs. Update the registers, repeat the checks in a fresh project directory, and tag verified releases. The repository contains formal work and shareable scope notes only.

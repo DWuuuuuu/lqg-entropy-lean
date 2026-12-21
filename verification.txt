@@ -1,0 +1,434 @@
+PASS | 82 theorems, 15 definitions incl. structures, 50 examples, 9 modules replayed
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+See LEAN_PROGRESS.md for the mathematical scope.
+
+Axioms
+'DistancePair.Kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.degree_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.section_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.triangle_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.degree_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.pair_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.weighted_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.row_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.reciprocal_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.pair_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.inverse_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.triangle_equality_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.equality_saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.supported_on_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistancePair.distance_eq_iff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.bounded_levels_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.ae_divergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.ae_finite_on_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.slope_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.product_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.kl_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.mean_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.marginal_cost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.distance_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.log_tangent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBridges.one_bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.scale_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.charge_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.perimeter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cutoff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.printed_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.split_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.entropy_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.uniform_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.binary_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.pole_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.inverse_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.short_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cutCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cost_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.chart_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.unitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cutMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.unitPair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cut_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cut_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cut_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.cut_error_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.mixture_sigmaFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.no_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.disk_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.dominated_moment_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.centered_powers_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.corner_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.shell_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.mixed_geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.smaller_vertex_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.vertex_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.pole_mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LQGEntropy.normalize_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.constant_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.finite_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.pooled_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.center_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.ratio_derivative_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.summable_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurfaceEntropy.geometric_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.reference_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.marginal_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.blind_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.interval_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.limiting_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.finite_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.lower_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.collision_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.barrier_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.upper_detuning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleRefinements.wick_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kernel replay
+replaying Checks
+replaying DistancePair
+replaying EntropyBridges
+replaying Examples
+replaying LQGEntropy
+replaying ReviewChecks
+replaying SurfaceChecks
+replaying SurfaceEntropy
+replaying TriangleRefinements
+
+Statement inventory
+structure DistancePair.Kernel.{u_1} {X : Type u_1} [MeasurableSpace X] (k : X × X → ℝ) : Prop
+number of parameters: 3
+fields:
+  DistancePair.Kernel.meas : Measurable k
+  DistancePair.Kernel.nn : ∀ (x y : X), 0 ≤ k (x, y)
+  DistancePair.Kernel.symm : ∀ (x y : X), k (x, y) = k (y, x)
+  DistancePair.Kernel.tri : ∀ (x y z : X), k (x, y) ≤ k (x, z) + k (z, y)
+constructor:
+  DistancePair.Kernel.mk.{u_1} {X : Type u_1} [MeasurableSpace X] {k : X × X → ℝ} (meas : Measurable k)
+    (nn : ∀ (x y : X), 0 ≤ k (x, y)) (symm : ∀ (x y : X), k (x, y) = k (y, x))
+    (tri : ∀ (x y z : X), k (x, y) ≤ k (x, z) + k (z, y)) : DistancePair.Kernel k
+def DistancePair.degree.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X × X → ℝ) → X → ℝ :=
+fun {X} [MeasurableSpace X] m k x => ∫ (y : X), k (x, y) ∂m
+def DistancePair.mean.{u_1} : {X : Type u_1} → [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X × X → ℝ) → ℝ :=
+fun {X} [MeasurableSpace X] m k => ∫ (z : X × X), k z ∂m.prod m
+def DistancePair.pair.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X × X → ℝ) → MeasureTheory.Measure (X × X) :=
+fun {X} [MeasurableSpace X] m k => (m.prod m).withDensity fun z => ENNReal.ofReal (k z / DistancePair.mean m k)
+def DistancePair.ratio.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X × X → ℝ) → X × X → ℝ :=
+fun {X} [MeasurableSpace X] m k z =>
+  DistancePair.mean m k * k z / (DistancePair.degree m k z.1 * DistancePair.degree m k z.2)
+DistancePair.degree_measurable.{u_1} {X : Type u_1} [MeasurableSpace X] {k : X × X → ℝ} (m : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure m] (h : DistancePair.Kernel k) : Measurable (DistancePair.degree m k)
+DistancePair.section_integrable.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k)
+  (x : X) : MeasureTheory.Integrable (fun y => k (x, y)) m
+DistancePair.triangle_average.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k)
+  (x y : X) : k (x, y) ≤ DistancePair.degree m k x + DistancePair.degree m k y
+DistancePair.degree_positive.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k)
+  (x : X) : 0 < DistancePair.degree m k x
+DistancePair.pair_probability.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X} {k : X × X → ℝ}
+  (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) :
+  MeasureTheory.IsProbabilityMeasure (DistancePair.pair m k)
+DistancePair.weighted_integral.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X} {k : X × X → ℝ}
+  (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) (f : X × X → ℝ) :
+  ∫ (z : X × X), f z ∂DistancePair.pair m k = ∫ (z : X × X), k z / DistancePair.mean m k * f z ∂m.prod m
+DistancePair.row_integral.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) :
+  ∫ (z : X × X), k z / DistancePair.degree m k z.1 ∂m.prod m = 1
+DistancePair.reciprocal_means.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) :
+  ∫ (z : X × X), DistancePair.mean m k / DistancePair.degree m k z.1 ∂DistancePair.pair m k = 1 ∧
+    ∫ (z : X × X), DistancePair.mean m k / DistancePair.degree m k z.2 ∂DistancePair.pair m k = 1
+DistancePair.pair_positive.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) :
+  ∀ᵐ (z : X × X) ∂DistancePair.pair m k, 0 < DistancePair.ratio m k z
+DistancePair.inverse_integrable.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) :
+  MeasureTheory.Integrable (fun z => (DistancePair.ratio m k z)⁻¹) (DistancePair.pair m k)
+DistancePair.distance_bound.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k) :
+  ∫ (z : X × X), Real.log (DistancePair.ratio m k z) ∂DistancePair.pair m k ≤ Real.log 2
+DistancePair.triangle_equality_obstruction {a b c : ℝ} (hab : a = b + c) (hbc : b = a + c) : c = 0
+DistancePair.equality_saturates.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k)
+  (he : ∫ (z : X × X), Real.log (DistancePair.ratio m k z) ∂DistancePair.pair m k = Real.log 2) :
+  ∀ᵐ (z : X × X) ∂m.prod m, 0 < k z → k z = DistancePair.degree m k z.1 + DistancePair.degree m k z.2
+DistancePair.supported_on_two.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k)
+  (diag : ∀ (x : X), k (x, x) = 0) (sep : ∀ (x y : X), x ≠ y → 0 < k (x, y))
+  (he : ∫ (z : X × X), Real.log (DistancePair.ratio m k z) ∂DistancePair.pair m k = Real.log 2) :
+  ∃ x y, x ≠ y ∧ ∀ᵐ (z : X) ∂m, z = x ∨ z = y
+DistancePair.distance_eq_iff_two.{u_1} {X : Type u_1} [MeasurableSpace X] {m : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure m] {k : X × X → ℝ} (h : DistancePair.Kernel k) (hz : 0 < DistancePair.mean m k)
+  (diag : ∀ (x : X), k (x, x) = 0) (sep : ∀ (x y : X), x ≠ y → 0 < k (x, y)) :
+  ∫ (z : X × X), Real.log (DistancePair.ratio m k z) ∂DistancePair.pair m k = Real.log 2 ↔
+    ∃ x y, x ≠ y ∧ ∀ᵐ (z : X) ∂m, z = x ∨ z = y
+EntropyBridges.bounded_levels_null.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 ≤ w n) (hd : ¬Summable w) {X : ℕ → Ω → ℝ}
+  (hx : ∀ (n : ℕ), Measurable (X n)) (hp : ∀ (n : ℕ) (x : Ω), 0 ≤ X n x)
+  (hq : ∀ (δ : ℝ), 0 < δ → ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, μ.real {x | X n x < c} ≤ δ) {E : Set Ω}
+  (he : MeasurableSet E) {M : ℝ} (hm : 0 ≤ M) (hb : ∀ x ∈ E, ∀ (s : Finset ℕ), ∑ i ∈ s, w i * X i x ≤ M) : μ E = 0
+EntropyBridges.ae_divergent.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 ≤ w n) (hd : ¬Summable w) {X : ℕ → Ω → ℝ}
+  (hx : ∀ (n : ℕ), Measurable (X n)) (hp : ∀ (n : ℕ) (x : Ω), 0 ≤ X n x)
+  (hq : ∀ (δ : ℝ), 0 < δ → ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, μ.real {x | X n x < c} ≤ δ) :
+  ∀ᵐ (x : Ω) ∂μ, ¬Summable fun n => w n * X n x
+EntropyBridges.ae_finite_on_cover.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  {Y : ℕ → Ω → ENNReal} (hy : ∀ (n : ℕ), Measurable (Y n)) {A : ℕ → Set Ω} (ha : ∀ (j : ℕ), MeasurableSet (A j))
+  (hc : ∀ᵐ (x : Ω) ∂μ, ∃ j, x ∈ A j) (hb : ∀ (j : ℕ), ∑' (n : ℕ), ∫⁻ (x : Ω) in A j, Y n x ∂μ ≠ ⊤) :
+  ∀ᵐ (x : Ω) ∂μ, ∑' (n : ℕ), Y n x < ⊤
+EntropyBridges.slope_stability {F G : ℝ → ℝ} {S : Set ℝ} {t h e a b : ℝ} (hf : ConvexOn ℝ S F)
+  (hd : DifferentiableAt ℝ F t) (hh : 0 < h) (hl : t - h ∈ S) (ht : t ∈ S) (hr : t + h ∈ S)
+  (em : |F (t - h) - G (t - h)| ≤ e) (ec : |F t - G t| ≤ e) (ep : |F (t + h) - G (t + h)| ≤ e)
+  (lo : (a - b) * h ≤ G t - G (t - h)) (hi : G (t + h) - G t ≤ (a + b) * h) : |deriv F t - a| ≤ b + 2 * e / h
+EntropyBridges.product_envelope {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : (x + y) / 2 ≤ 2 * ((1 + x) / 2 * ((1 + y) / 2))
+EntropyBridges.kl_control {p q c : ℝ} (hp : 0 < p) (hq : 0 < q) (hc : p ≤ c * q) : p * Real.log (p / q) ≤ c * |p - q|
+EntropyBridges.mean_remainder {c b d e : ℝ} (he : e ≠ 0) (hc : c + e * b ≠ 0) :
+  (c / e ^ 2 + d) / (c / e + b) - 1 / e = (e * d - b) / (c + e * b)
+EntropyBridges.marginal_cost_limit {K D I R : ℕ → ℝ} {c : ℝ} (hchain : ∀ (n : ℕ), K n = 2 * D n + I n)
+  (hk : Filter.Tendsto (fun n => K n - R n) Filter.atTop (nhds c))
+  (hi : Filter.Tendsto I Filter.atTop (nhds (Real.log 2))) :
+  Filter.Tendsto (fun n => D n - R n / 2) Filter.atTop (nhds ((c - Real.log 2) / 2))
+EntropyBridges.distance_ratio {k a b Z : ℝ} (ha : 0 < a) (hb : 0 < b) (hz : 0 < Z) (h : k ≤ a + b) :
+  Z * k / (a * b) ≤ Z / a + Z / b
+EntropyBridges.log_tangent_two {x : ℝ} (hx : 0 < x) : Real.log x ≤ x / 2 + (Real.log 2 - 1)
+EntropyBridges.one_bit_bound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {f a b : Ω → ℝ} (hf : MeasureTheory.Integrable (fun x => Real.log (f x)) μ)
+  (ha : MeasureTheory.Integrable a μ) (hb : MeasureTheory.Integrable b μ) (ma : ∫ (x : Ω), a x ∂μ = 1)
+  (mb : ∫ (x : Ω), b x ∂μ = 1) (hp : ∀ᵐ (x : Ω) ∂μ, 0 < f x) (h : ∀ᵐ (x : Ω) ∂μ, f x ≤ a x + b x) :
+  ∫ (x : Ω), Real.log (f x) ∂μ ≤ Real.log 2
+def LQGEntropy.shannon.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] p => ∑ i, (p i).negMulLog
+LQGEntropy.refinement.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (p : ι → ℝ) (q : ι → κ → ℝ)
+  (hq : ∀ (i : ι), p i ≠ 0 → ∑ j, q i j = 1) :
+  (LQGEntropy.shannon fun x => p x.1 * q x.1 x.2) = LQGEntropy.shannon p + ∑ i, p i * LQGEntropy.shannon (q i)
+LQGEntropy.scale_moment.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (g : Ω → ℝ)
+  (hg : ∀ (x : Ω), 0 ≤ g x) {A : ℝ} (hA : 0 < A) (s : ℝ) : ∫ (x : Ω), (A * g x) ^ s ∂μ = A ^ s * ∫ (x : Ω), g x ^ s ∂μ
+def LQGEntropy.theta : ℝ → ℝ → ℝ :=
+fun k w => (w - 2) * (w + 2 - k) / (4 * k)
+def LQGEntropy.drift : ℝ → ℝ → ℝ :=
+fun k w => w / 2 - k / 4
+def LQGEntropy.epsilon : ℝ → ℝ → ℝ :=
+fun k w => (2 + k - w) / k
+def LQGEntropy.cutoff : ℝ → ℝ → ℝ :=
+fun k c => ((1 + 2 * c) * k + √((k - 4) ^ 2 + (2 * c * k) ^ 2)) / 2
+LQGEntropy.charge_conversion {g : ℝ} (hg : 0 < g) (w : ℝ) :
+  have Q := 2 / g + g / 2;
+  have β := g + (2 - w) / g;
+  have k := g ^ 2;
+  β / g = LQGEntropy.epsilon k w ∧
+    1 - β / 2 * (Q - β / 2) = LQGEntropy.theta k w ∧
+      g * (Q - β) / 2 = LQGEntropy.drift k w ∧ (2 * Q - 2 * g - β) / g = 4 / k - 1 - LQGEntropy.epsilon k w
+LQGEntropy.perimeter_iff {k : ℝ} (hk : 0 < k) (w : ℝ) : 4 / k - 1 - LQGEntropy.epsilon k w < 4 / k - 1 ↔ w < 2 + k
+LQGEntropy.cutoff_iff {k w c : ℝ} (hk : 0 < k) (hk4 : k < 4) (hw : 2 ≤ w) (hc : 0 ≤ c) :
+  LQGEntropy.theta k w < c * LQGEntropy.drift k w ↔ w < LQGEntropy.cutoff k c
+LQGEntropy.cutoff_order {k : ℝ} (hk : 0 < k) (hk4 : k < 4) :
+  2 + k < LQGEntropy.cutoff k 1 ∧ LQGEntropy.cutoff k 1 < LQGEntropy.cutoff k 2
+LQGEntropy.printed_roots (k : ℝ) :
+  LQGEntropy.cutoff k 1 = (3 * k + √(5 * k ^ 2 - 8 * k + 16)) / 2 ∧
+    LQGEntropy.cutoff k 2 = (5 * k + √(17 * k ^ 2 - 8 * k + 16)) / 2
+LQGEntropy.split {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+  x.negMulLog + y.negMulLog = (x + y).negMulLog + (x + y) * Real.binEntropy (x / (x + y))
+def LQGEntropy.three : ℝ → ℝ → ℝ → ℝ :=
+fun x y z => x.negMulLog + y.negMulLog + z.negMulLog
+LQGEntropy.split_bounds {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hs : x + y + z = 1) :
+  Real.binEntropy z ≤ LQGEntropy.three x y z ∧ LQGEntropy.three x y z ≤ Real.binEntropy z + Real.binEntropy x
+LQGEntropy.entropy_integral : ∫ (x : ℝ) in 0..1, x.negMulLog = 1 / 4
+LQGEntropy.uniform_entropy : ∫ (x : ℝ) in 0..1, Real.binEntropy x = 1 / 2
+LQGEntropy.binary_power {x d : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1) (hd : 0 < d) (hd1 : d < 1) :
+  Real.binEntropy x ≤ (1 + 1 / (1 - d)) * x ^ d
+LQGEntropy.mean_error.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (x y z : Ω → ℝ) {d : ℝ}
+  (hd : 0 < d) (hd1 : d < 1) (hs : ∀ᵐ (w : Ω) ∂μ, 0 ≤ x w ∧ 0 ≤ y w ∧ 0 ≤ z w ∧ x w + y w + z w = 1)
+  (hS : MeasureTheory.Integrable (fun w => LQGEntropy.three (x w) (y w) (z w)) μ)
+  (hB : MeasureTheory.Integrable (fun w => Real.binEntropy (z w)) μ)
+  (hP : MeasureTheory.Integrable (fun w => x w ^ d) μ) :
+  |∫ (w : Ω), LQGEntropy.three (x w) (y w) (z w) ∂μ - 1 / 2| ≤
+    |∫ (w : Ω), Real.binEntropy (z w) ∂μ - ∫ (u : ℝ) in 0..1, Real.binEntropy u| +
+      (1 + 1 / (1 - d)) * ∫ (w : Ω), x w ^ d ∂μ
+LQGEntropy.pole_ratio.{u_1} {ι : Type u_1} {l : Filter ι} {e m n : ι → ℝ} {c t : ℝ} (hc : 0 < c) (ht : t < 1)
+  (he : ∀ᶠ (i : ι) in l, 0 < e i) (hden : Filter.Tendsto (fun i => e i * m i) l (nhds c))
+  (hnum : Filter.Tendsto (fun i => (1 - t) * e i * n i) l (nhds c)) :
+  Filter.Tendsto (fun i => n i / m i) l (nhds (1 / (1 - t)))
+LQGEntropy.inverse_chart {x y : ℝ} (hx : x < 0) (hy : 0 < y) (s : ℝ) :
+  (-2 * x * y / (y - x)) ^ (-s) = ((-1 / x - -1 / y) / 2) ^ s
+LQGEntropy.short_integral {h : ℝ} (hh : 0 < h) (hu : h ≤ 1 / 2) :
+  ∫ (x : ℝ) in 0..h, (1 - x / h) * (1 - x / (1 - h)) = h / 2 - h ^ 2 / (6 * (1 - h))
+LQGEntropy.short_bound {h : ℝ} (hh : 0 < h) (hu : h ≤ 1 / 2) :
+  h / 3 ≤ ∫ (x : ℝ) in 0..h, (1 - x / h) * (1 - x / (1 - h))
+def LQGEntropy.cutCost.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] p v parent => LQGEntropy.shannon p + ∑ i, p i * v i - parent
+LQGEntropy.cost_refinement.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (p : ι → ℝ) (q : ι → κ → ℝ)
+  (hq : ∀ (i : ι), p i ≠ 0 → ∑ j, q i j = 1) (v : ι → ℝ) (r : ι → κ → ℝ) (parent : ℝ) :
+  LQGEntropy.cutCost (fun a => p a.1 * q a.1 a.2) (fun a => r a.1 a.2) parent =
+    LQGEntropy.cutCost p v parent + ∑ i, p i * LQGEntropy.cutCost (q i) (r i) (v i)
+LQGEntropy.chart_invariance (μ : MeasureTheory.Measure (ℝ × ℝ)) {A : ℝ} (hA : 0 < A) (B s : ℝ)
+  (hZ : 0 < ∫ (p : ℝ × ℝ), |p.2 - p.1| ^ s ∂μ) (u v : ℝ) :
+  |A * v + B - (A * u + B)| ^ s / ∫ (p : ℝ × ℝ), |A * p.2 + B - (A * p.1 + B)| ^ s ∂μ =
+    |v - u| ^ s / ∫ (p : ℝ × ℝ), |p.2 - p.1| ^ s ∂μ
+def LQGEntropy.unitPair : MeasureTheory.Measure (ℝ × ℝ) :=
+(MeasureTheory.volume.prod MeasureTheory.volume).restrict (Set.Icc 0 1 ×ˢ Set.Icc 0 1)
+def LQGEntropy.cutMin : ℝ → ℝ × ℝ → ℝ :=
+fun h u => min (h * u.1) ((1 - h) * u.2)
+LQGEntropy.unitPair_mass : LQGEntropy.unitPair.real Set.univ = 1
+LQGEntropy.cut_survival {h t : ℝ} (hh : 0 < h) (hu : h ≤ 1 / 2) (ht : 0 ≤ t) :
+  LQGEntropy.unitPair.real {u | t < LQGEntropy.cutMin h u} =
+    (Set.Icc 0 h).indicator (fun x => (1 - x / h) * (1 - x / (1 - h))) t
+LQGEntropy.cut_mean {h : ℝ} (hh : 0 < h) (hu : h ≤ 1 / 2) :
+  ∫ (u : ℝ × ℝ), LQGEntropy.cutMin h u ∂LQGEntropy.unitPair = h / 2 - h ^ 2 / (6 * (1 - h))
+LQGEntropy.cut_mean_lower {h : ℝ} (hh : 0 < h) (hu : h ≤ 1 / 2) :
+  h / 3 ≤ ∫ (u : ℝ × ℝ), LQGEntropy.cutMin h u ∂LQGEntropy.unitPair
+LQGEntropy.cut_error_integral {h : ℝ} (hh : 0 < h) (hu : h ≤ 1 / 2) :
+  ∫ (x : ℝ) in 0..h, ((1 - h - x) * (h + x) + (h - x) * (1 - h + x)) / (h * (1 - h)) =
+    4 * ∫ (u : ℝ × ℝ), LQGEntropy.cutMin h u ∂LQGEntropy.unitPair
+LQGEntropy.mixture_sigmaFinite.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [MeasurableSpace Y]
+  {μ : MeasureTheory.Measure X} {τ : MeasureTheory.Measure Y} [MeasureTheory.SigmaFinite τ]
+  (K : X → MeasureTheory.Measure Y) [∀ (x : X), MeasureTheory.IsProbabilityMeasure (K x)]
+  (hm : ∀ (E : Set Y), MeasurableSet E → Measurable fun x => (K x) E)
+  (h : ∀ (E : Set Y), MeasurableSet E → τ E = ∫⁻ (x : X), (K x) E ∂μ) : MeasureTheory.SigmaFinite μ
+LQGEntropy.no_restoration.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [MeasurableSpace Y]
+  {μ : MeasureTheory.Measure X} {τ : MeasureTheory.Measure Y} [MeasureTheory.SigmaFinite τ] (ht : τ ≠ 0)
+  (hzero : ∀ (E : Set X), MeasurableSet E → μ E = 0 ∨ μ E = ⊤) (K : X → MeasureTheory.Measure Y)
+  [∀ (x : X), MeasureTheory.IsProbabilityMeasure (K x)]
+  (hm : ∀ (E : Set Y), MeasurableSet E → Measurable fun x => (K x) E) :
+  ¬∀ (E : Set Y), MeasurableSet E → τ E = ∫⁻ (x : X), (K x) E ∂μ
+LQGEntropy.disk_derivative_bound {f : ℂ → ℂ} {c w : ℂ} {R ρ M : ℝ} (hρ : 0 < ρ) (hw : ρ + dist w c < R)
+  (hd : DifferentiableOn ℂ f (Metric.ball c R)) (hb : ∀ z ∈ Metric.ball c R, ‖f z‖ ≤ M) : ‖deriv f w‖ ≤ M / ρ
+LQGEntropy.dominated_moment_holomorphic.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {c : ℂ}
+  {R : ℝ} {G : Ω → ℝ} (F : ℂ → Ω → ℂ) (hG : MeasureTheory.Integrable G μ)
+  (hm : ∀ z ∈ Metric.ball c R, MeasureTheory.AEStronglyMeasurable (F z) μ)
+  (hdm : ∀ z ∈ Metric.ball c R, MeasureTheory.AEStronglyMeasurable (fun ω => deriv (fun w => F w ω) z) μ)
+  (hf : ∀ᵐ (ω : Ω) ∂μ, DifferentiableOn ℂ (fun z => F z ω) (Metric.ball c R) ∧ ∀ z ∈ Metric.ball c R, ‖F z ω‖ ≤ G ω) :
+  DifferentiableOn ℂ (fun z => ∫ (ω : Ω), F z ω ∂μ) (Metric.ball c R)
+LQGEntropy.centered_powers_holomorphic.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {c : ℂ}
+  {R : ℝ} {G X Y Z : Ω → ℝ} (k : ℂ) (hX : Measurable X) (hY : Measurable Y) (hZ : Measurable Z)
+  (hG : MeasureTheory.Integrable G μ)
+  (h :
+    ∀ᵐ (ω : Ω) ∂μ,
+      ∀ z ∈ Metric.ball c R,
+        ‖Complex.exp (z * ↑(Real.log (X ω))) - Complex.exp (z * ↑(Real.log (Y ω))) -
+              k * Complex.exp (z * ↑(Real.log (Z ω)))‖ ≤
+          G ω) :
+  DifferentiableOn ℂ
+    (fun z =>
+      ∫ (ω : Ω),
+        Complex.exp (z * ↑(Real.log (X ω))) - Complex.exp (z * ↑(Real.log (Y ω))) -
+          k * Complex.exp (z * ↑(Real.log (Z ω))) ∂μ)
+    (Metric.ball c R)
+LQGEntropy.corner_pole {χ r : ℂ} {N : ℂ → ℂ} (ha : χ * r ≠ 0) (hN : ContinuousAt N r) :
+  Filter.Tendsto (fun z => (r - z) * (N z / (1 - Complex.exp (χ * z ^ 2 - χ * r * z)))) (nhdsWithin r {r}ᶜ)
+    (nhds (N r / (χ * r)))
+LQGEntropy.shell_margins {χ a b q v : ℝ} (hc : 0 < χ) (hb : 1 + 3 * χ / 4 ≤ b) (hq : χ * q ≤ a) (hv : 0 < v)
+  (hv' : v ≤ 1 / 8) :
+  χ * v ^ 2 - a * v + (2 * χ * q - (a + χ / 2)) * v ≤ -(χ * v / 8) ∧
+    χ * v ^ 2 - (b - (1 + χ / 2)) * v ≤ -(χ * v / 8) ∧ -(χ * v / 8) < 0
+LQGEntropy.mixed_geometric_bound {w : ℕ → ℝ} {C x : ℝ} (hx : 0 < x) (hc : 0 ≤ C) (h0 : ∀ (n : ℕ), 0 ≤ w n)
+  (hw : ∀ (n : ℕ), w n ≤ C * Real.exp (-x) ^ n) : Summable w ∧ ∑' (n : ℕ), w n ≤ C * (1 + 1 / x)
+LQGEntropy.smaller_vertex_power {V W R q d : ℝ} (hV : 0 < V) (hW : 0 < W) (hle : W ≤ V) (hr : W ≤ R) (hd : 0 ≤ d)
+  (hq : d ≤ q) : W ^ q ≤ V ^ (q - d) * R ^ d
+LQGEntropy.vertex_envelope {V R q r d δ u : ℝ} (hV : 0 < V) (hR : 0 < R) (hlo : r - δ ≤ q) (hhi : q ≤ r + δ)
+  (hd : 0 ≤ d) (hu : d ≤ u) : V ^ (q - d) * R ^ d ≤ (V ^ (r - δ - d) + V ^ (r + δ - d)) * (1 + R ^ u)
+LQGEntropy.pole_mean_error {c e B D M N : ℝ} (hc : 0 < c) (he : 0 < e) (hb : |B| ≤ M) (hd : |D| ≤ N)
+  (hs : e * M ≤ c / 2) : |(c / e ^ 2 + D) / (c / e + B) - 1 / e| ≤ 2 * (M + e * N) / c
+LQGEntropy.normalize_L1.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {f g : Ω → ℝ}
+  (hf : MeasureTheory.Integrable f μ) (hg : MeasureTheory.Integrable g μ) (hg0 : ∀ᵐ (ω : Ω) ∂μ, 0 ≤ g ω)
+  (ha : 0 < ∫ (ω : Ω), f ω ∂μ) (hb : 0 < ∫ (ω : Ω), g ω ∂μ) :
+  ∫ (ω : Ω), |f ω / ∫ (x : Ω), f x ∂μ - g ω / ∫ (x : Ω), g x ∂μ| ∂μ ≤
+    (2 * ∫ (ω : Ω), |f ω - g ω| ∂μ) / ∫ (x : Ω), f x ∂μ
+def SurfaceEntropy.entropy : (ℝ → ℝ) → ℝ :=
+fun B => Real.log (B 1) - deriv B 1 / B 1
+SurfaceEntropy.product {B C : ℝ → ℝ} (hb : 0 < B 1) (hc : 0 < C 1) (db : DifferentiableAt ℝ B 1)
+  (dc : DifferentiableAt ℝ C 1) :
+  (SurfaceEntropy.entropy fun q => B q * C q) = SurfaceEntropy.entropy B + SurfaceEntropy.entropy C
+SurfaceEntropy.scale {B : ℝ → ℝ} {c : ℝ} (hb : 0 < B 1) (hc : 0 < c) (db : DifferentiableAt ℝ B 1) :
+  (SurfaceEntropy.entropy fun q => c ^ q * B q) = SurfaceEntropy.entropy B
+SurfaceEntropy.constant_factor {B : ℝ → ℝ} {c : ℝ} (hb : 0 < B 1) (hc : 0 < c) (db : DifferentiableAt ℝ B 1) :
+  (SurfaceEntropy.entropy fun q => c * B q) = Real.log c + SurfaceEntropy.entropy B
+SurfaceEntropy.finite_refinement.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (B : ι → ℝ → ℝ)
+  (hp : ∀ (i : ι), 0 < B i 1) (hd : ∀ (i : ι), DifferentiableAt ℝ (B i) 1) :
+  (SurfaceEntropy.entropy fun q => ∑ i, B i q) =
+    (LQGEntropy.shannon fun i => B i 1 / ∑ j, B j 1) + ∑ i, (B i 1 / ∑ j, B j 1) * SurfaceEntropy.entropy (B i)
+SurfaceEntropy.pooled_cut {B C : ℝ → ℝ} {d t : ℝ} (hp : 0 < B 1) (hc : C 1 = B 1)
+  (h : deriv B 1 - deriv C 1 = d * B 1 * t) : SurfaceEntropy.entropy C - SurfaceEntropy.entropy B = d * t
+SurfaceEntropy.center_cut.{u_1} {ι : Type u_1} [Fintype ι] (w T : ι → ℝ) (H S c r : ℝ) (hw : ∑ i, w i = 1)
+  (h : H + ∑ i, w i * T i - S = r) : H + ∑ i, w i * (T i - c) - (S - c) = r
+SurfaceEntropy.ratio_derivative_positive {a b d e g : ℝ} (ha : 0 < a) (hb : 0 < b) (hg : 0 < g) (h : d / a = e / b) :
+  0 < g * ((e + b) / a - d * b / a ^ 2)
+SurfaceEntropy.summable_remainder.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X : ℕ → Ω → ℝ}
+  {T : Ω → ℝ} (hm : ∀ (n : ℕ), Measurable fun x => X n x - T x)
+  (hi : ∀ (n : ℕ), MeasureTheory.Integrable (fun x => X n x - T x) μ)
+  (hs : Summable fun n => ∫ (x : Ω), |X n x - T x| ∂μ) :
+  Filter.Tendsto (fun n => ∫ (x : Ω), |X n x - T x| ∂μ) Filter.atTop (nhds 0) ∧
+    ∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => X n x) Filter.atTop (nhds (T x))
+SurfaceEntropy.geometric_remainder.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  {X : ℕ → Ω → ℝ} {T : Ω → ℝ} {C r : ℝ} (hm : ∀ (n : ℕ), Measurable fun x => X n x - T x)
+  (hi : ∀ (n : ℕ), MeasureTheory.Integrable (fun x => X n x - T x) μ) (hr : 0 ≤ r) (hr' : r < 1)
+  (h : ∀ (n : ℕ), ∫ (x : Ω), |X n x - T x| ∂μ ≤ C * r ^ n) :
+  Filter.Tendsto (fun n => ∫ (x : Ω), |X n x - T x| ∂μ) Filter.atTop (nhds 0) ∧
+    ∀ᵐ (x : Ω) ∂μ, Filter.Tendsto (fun n => X n x) Filter.atTop (nhds (T x))
+TriangleRefinements.reference_chain.{u_1, u_2} {T : Type u_1} {X : Type u_2} [MeasurableSpace T] [MeasurableSpace X]
+  [StandardBorelSpace X] [Nonempty X] (P : MeasureTheory.Measure (T × X)) [MeasureTheory.IsProbabilityMeasure P]
+  (Q : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure Q] :
+  InformationTheory.klDiv P (Q.prod P.snd) =
+    InformationTheory.klDiv P.fst Q + InformationTheory.klDiv P (P.fst.prod P.snd)
+TriangleRefinements.marginal_optimal.{u_1, u_2} {T : Type u_1} {X : Type u_2} [MeasurableSpace T] [MeasurableSpace X]
+  [StandardBorelSpace X] [Nonempty X] (P : MeasureTheory.Measure (T × X)) [MeasureTheory.IsProbabilityMeasure P]
+  (Q : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure Q] :
+  InformationTheory.klDiv P (P.fst.prod P.snd) ≤ InformationTheory.klDiv P (Q.prod P.snd)
+TriangleRefinements.blind_integral {e : ℝ} (he : 0 < e) :
+  4 * ∫ (x : ℝ) in 0..1 / 2, x ^ (e - 1) * (1 - 2 * x) = 4 * 2 ^ (-e) / (e * (1 + e))
+TriangleRefinements.interval_entropy {x d : ℝ} (hx : 0 ≤ x) (hd : 0 < d) (hd1 : d < 1) :
+  x.negMulLog ≤ x ^ d / (Real.exp 1 * (1 - d))
+TriangleRefinements.limiting_charges {g : ℝ} (hg : 0 < g) (hg' : g < 2) :
+  2 / g + g + 2 / g = 2 * (2 / g + g / 2) ∧
+    2 + g ^ 2 - g * (2 / g) = g ^ 2 ∧ 2 + g ^ 2 - g * g = 2 ∧ g ^ 2 / 2 < g ^ 2 ∧ g ^ 2 / 2 < 2
+TriangleRefinements.finite_correction.{u_1} {ι : Type u_1} {l : Filter ι} {e b u m : ι → ℝ} {c B M : ℝ} (hc : 0 < c)
+  (he : Filter.Tendsto e l (nhds 0)) (hb : Filter.Tendsto b l (nhds B)) (hu : Filter.Tendsto u l (nhds 0))
+  (hm : Filter.Tendsto m l (nhds M)) :
+  Filter.Tendsto (fun i => (u i - b i) / (c + e i * b i) - m i) l (nhds (-B / c - M))
+TriangleRefinements.lower_perimeter {x w : ℝ} (hx : 0 < x) :
+  (1 - x) / x - (2 + 4 * x - w) / (4 * x) < (w / 2 - x) / x ↔ 2 - 4 * x < w
+TriangleRefinements.collision_order {x w : ℝ} (hx : 0 < x) :
+  -(w - 2) * (w + 2 - 4 * x) / (4 * (4 * x)) = ((1 - x) ^ 2 - (w / 2 - x) ^ 2) / (4 * x)
+TriangleRefinements.barrier_exponents {y : ℝ} (hy : 1 / 2 < y) (hy' : y < 1) :
+  1 / y < min 2 (1 / y ^ 2) ∧ 1 + y ^ 2 - (1 - y) ^ 2 = 2 * y ∧ y ^ 2 * (1 / y) ^ 2 - 1 / y * (2 * y) = -1
+TriangleRefinements.upper_detuning (x e : ℝ) :
+  1 + x - 2 * x * e - (1 + x) * (1 - (1 + x) * e + x * e ^ 2) = e * (1 + x ^ 2 - x * (1 + x) * e)
+TriangleRefinements.wick_exponent (a w t r : ℝ) (ha : a ^ 2 = 1 / 2) :
+  -(a ^ 2 + w ^ 2) * t + (2 * a * r - (a ^ 2 - w ^ 2) * t) = 2 * a * r - t
+
+SHA-256 inputs
+722de5d90f34cb429227caf5b4e12c144892e7cf731d40a15cc573eb8eb82d3f  Checks.lean
+6f5dd9971cc140e03ec62fb68d69b2b9ea710e8d30f918eea8d110c60a40b05a  DistancePair.lean
+1df96a13dc752d48572fe5533b512add788cb5beb5777f1dd4070c6d592beca3  EntropyBridges.lean
+6d843be0fea6ec45a30593ed70b39950a4d67d5b52803672486bf7880decb553  Examples.lean
+236861a0d64637d5feda08bb85e9c0dd02f7d72b8baf620328815054cc5ea726  LQGEntropy.lean
+b804a1641c99c606d05a0ff582d1efc4d19b50ca5c3cf95aa9a28c57e47e7549  ReviewChecks.lean
+aaab8295a0123ca3fd25babf09d01a34b6076d68b3db641ebc32980f8585bbb0  SurfaceChecks.lean
+ca7e104af0c47f0c33176fb6293a782ad39c9adfb07378939b3706a79862cbef  SurfaceEntropy.lean
+b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefinements.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+a5074569890c2c5069a8a5fe968fbd45858e2d3eec9bd76cdad968604745a6eb  lakefile.toml
+0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
+8fe47df84c929e826db5bf48d448b3bab1c0cef755fedf8f676cb4a0889c6343  verify.py
