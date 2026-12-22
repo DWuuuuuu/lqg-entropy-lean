@@ -1,9 +1,15 @@
-PASS | 188 theorems, 19 definitions incl. structures, 123 examples, 24 modules replayed
+PASS | 193 theorems, 20 definitions incl. structures, 127 examples, 26 modules replayed
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
 See LEAN_PROGRESS.md for the mathematical scope.
 
 Axioms
+'AnalyticProfile.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticProfile.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticProfile.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticProfile.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticProfile.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnalyticProfile.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Beyond.half_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Beyond.loss_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Beyond.free_arc_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -213,6 +219,8 @@ Axioms
 'Uniqueness.one_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Kernel replay
+replaying AnalyticProfile
+replaying AnalyticProfileChecks
 replaying Beyond
 replaying Checks
 replaying Crossing
@@ -239,6 +247,44 @@ replaying Uniqueness
 replaying UniquenessChecks
 
 Statement inventory
+def AnalyticProfile.avg : (ℝ → ℝ) → ℝ → ℝ :=
+fun D p => p * ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-p * x) * D x
+AnalyticProfile.center {D : ℝ → ℝ} {p : ℝ} (hp : 0 < p)
+  (hi : MeasureTheory.IntegrableOn (fun x => Real.exp (-p * x) * D x) (Set.Ioi 0) MeasureTheory.volume) (L : ℝ) :
+  p * ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-p * x) * (D x - L) = AnalyticProfile.avg D p - L
+AnalyticProfile.crossing {D w : ℝ → ℝ} {a L : ℝ} (ha : 0 < a) (hd : ContinuousOn D (Set.Ioi 0))
+  (hs : ∀ (x : ℝ), 0 < x → D x = L → ∃ d < 0, HasDerivAt D d x) (ht : ∀ (x : ℝ), a ≤ x → D x < L)
+  (hw : ∀ (x : ℝ), 0 < x → 0 < w x)
+  (hi : MeasureTheory.IntegrableOn (fun x => w x * (D x - L)) (Set.Ioi 0) MeasureTheory.volume)
+  (hz : ∫ (x : ℝ) in Set.Ioi 0, w x * (D x - L) = 0) :
+  ∃ c > 0, D c = L ∧ (∀ (y : ℝ), 0 < y → y < c → L ≤ D y) ∧ ∀ (y : ℝ), c < y → D y < L
+AnalyticProfile.step {D : ℝ → ℝ} {p T a : ℝ} (hp : 0 < p) (ha : 0 < a) (hd : ContinuousOn D (Set.Ioi 0))
+  (hs : ∀ (x : ℝ), 0 < x → T ≤ D x → ∃ d < 0, HasDerivAt D d x) (ht : ∀ (x : ℝ), a ≤ x → D x < T)
+  (hi : MeasureTheory.IntegrableOn (fun x => Real.exp (-p * x) * D x) (Set.Ioi 0) MeasureTheory.volume)
+  (hj : MeasureTheory.IntegrableOn (fun x => Real.exp (-(p + 1) * x) * D x) (Set.Ioi 0) MeasureTheory.volume)
+  (hL : T ≤ AnalyticProfile.avg D p) : AnalyticProfile.avg D p < AnalyticProfile.avg D (p + 1)
+AnalyticProfile.down {D : ℝ → ℝ} {T a : ℝ} (ha : 0 < a) (hd : ContinuousOn D (Set.Ioi 0))
+  (hs : ∀ (x : ℝ), 0 < x → T ≤ D x → ∃ d < 0, HasDerivAt D d x) (ht : ∀ (x : ℝ), a ≤ x → D x < T)
+  (hi :
+    ∀ (j : ℕ), MeasureTheory.IntegrableOn (fun x => Real.exp (-(↑j + 1) * x) * D x) (Set.Ioi 0) MeasureTheory.volume)
+  (j : ℕ) : AnalyticProfile.avg D (↑(j + 1) + 1) < AnalyticProfile.avg D (↑j + 1) → AnalyticProfile.avg D (↑j + 1) ≤ T
+AnalyticProfile.unique {D : ℝ → ℝ} {T a l r : ℝ} {F : ℝ → ℝ} (ha : 0 < a) (hd : ContinuousOn D (Set.Ioi 0))
+  (hs : ∀ (x : ℝ), 0 < x → T ≤ D x → ∃ d < 0, HasDerivAt D d x) (ht : ∀ (x : ℝ), a ≤ x → D x < T)
+  (hi :
+    ∀ (j : ℕ), MeasureTheory.IntegrableOn (fun x => Real.exp (-(↑j + 1) * x) * D x) (Set.Ioi 0) MeasureTheory.volume)
+  (hc : ContinuousOn F (Set.Ioo l r)) (he : ∃ x ∈ Set.Ioo l r, F x = 0)
+  (htScore :
+    ∀ s ∈ Set.Ioo l r,
+      F s = 0 →
+        ∃ w r L A cost,
+          T < L ∧
+            (∀ (j : ℕ), 0 ≤ w j) ∧
+              Antitone r ∧
+                (∃ j, L < AnalyticProfile.avg D (↑j + 1)) ∧
+                  HasSum (fun j => w j * (AnalyticProfile.avg D (↑j + 1) - L)) 0 ∧
+                    HasSum (fun j => r j * (w j * (AnalyticProfile.avg D (↑j + 1) - L))) A ∧
+                      0 < cost ∧ HasDerivAt F (A - cost) s) :
+  (∃! x, x ∈ Set.Ioo l r ∧ F x = 0) ∧ ∀ x ∈ Set.Ioo l r, F x = 0 → deriv F x < 0
 Beyond.half_strip {x : ℝ} (hx : Real.sin x ≠ 0) : Real.sin (2 * x) / 2 / Real.sin x = Real.cos x
 Beyond.loss_telescope {d u v : ℝ} (hd : 0 < d) (hu : 0 < u) (hv : 0 < v) :
   Real.log (d / u) + Real.log (u / v) = Real.log (d / v)
@@ -868,6 +914,8 @@ Uniqueness.one_simple {u : ℕ → ℝ} {T a b : ℝ} {F : ℝ → ℝ} (down : 
   (∃! x, x ∈ Set.Ioo a b ∧ F x = 0) ∧ ∀ x ∈ Set.Ioo a b, F x = 0 → deriv F x < 0
 
 SHA-256 inputs
+53cb02216cd34eb1fbde4697f868fb6bf0feb28c3750251f300fcddf42faa37a  AnalyticProfile.lean
+c99e0cd620e90a3edbbf18a22eab0119c06fe9cf9304b1919f73ec6d52f092ab  AnalyticProfileChecks.lean
 99116ddee06d6097073a0c9bc04bef5b607a9ce8918f3332ad9c91455d56a597  Beyond.lean
 722de5d90f34cb429227caf5b4e12c144892e7cf731d40a15cc573eb8eb82d3f  Checks.lean
 ef554b2bf63a0193872766468673014dbf3eb17955e41c1fb8f93c1010b91ea0  Crossing.lean
@@ -893,6 +941,6 @@ b6679f443a4c0074fff80ebe9849bba63f40d112a1a6afcac170154abb87d5de  TriangleRefine
 fb5a808833538c55155c9ae176afc95631cdb56e8aa0c2286c02d32f6a143f70  Uniqueness.lean
 b51eea793d1f999c84f36089227bf01b8b006ab1042d0997b01abe67e649ce93  UniquenessChecks.lean
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
-f9273f9d2a2c61fa1f5a1b89b8aaa87523315c35f85b5e7faf422ec52fb0d3fa  lakefile.toml
+2bf0dfad9a40a5070593c37d43ea9c2f05628a3b3710b81c6f540a8fb1cab846  lakefile.toml
 0b1fd7830266eed7cc22c581c6b80e9100c48ecb5a625709a2086171b0f85a5f  lake-manifest.json
-3566ec334e8f12b8960ed5d64e04773b6b816112158e9ded452a1245aae67463  verify.py
+ffe14a5b09430f715b794ee07d07885d4c9c5d967811093527e8ea028b9b884f  verify.py

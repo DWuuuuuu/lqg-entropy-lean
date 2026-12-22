@@ -34,3 +34,5 @@
 !/CrossingChecks.lean
 !/Uniqueness.lean
 !/UniquenessChecks.lean
+!/AnalyticProfile.lean
+!/AnalyticProfileChecks.lean

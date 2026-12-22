@@ -1,5 +1,11 @@
 # Manuscript review
 
+## Stage 9 · 22 December 2026
+
+In the ninth draft the profile may turn below the threshold. Lemma 14.14 only requires a negative derivative at or above the threshold. The [formal argument](AnalyticProfile.lean) proves the normalized comparison and composes it with the score test. Its assumptions include the sign and regularity of the profile, existence of a score zero and the weighted score representation. The concrete verification of these assumptions is an analytic argument in the paper.
+
+Lemmas 14.4 and 14.6, the model-specific estimates in the proof of Theorem 14.13 and the elliptic and operator calculations in Appendix A have no complete formalization here. Earlier notes about an interval calculation describe a previous proof. The ninth draft uses analytic comparisons instead.
+
 ## Stage 8 · 21 December 2026
 
 The sign of the perimeter increment is an assertion about adjacent boundary half-perimeters at fixed loop parameter, for the unpointed ensemble with one address for each stopped gasket. The auxiliary score instead uses a pointed first split. Reversing this distinction changes the problem.

@@ -1,5 +1,9 @@
 # Applications of the checked results
 
+## Stage 9 · 22 December 2026
+
+The [exponential comparison](AnalyticProfile.lean) applies to every positive real rate and allows the profile to rise and fall below the chosen threshold. In the map argument the rates are positive integers. At a strict drop the earlier average is bounded above by the threshold. This supplies the condition used in the weighted uniqueness criterion without checking the averages one index at a time.
+
 ## Stage 8 · 21 December 2026
 
 1. A centered exponential average with a decreasing profile above a fixed level cannot step down from that level. The formal proof even allows a nonmonotone tail below the level. This avoids an index cutoff for the discrete comparison.

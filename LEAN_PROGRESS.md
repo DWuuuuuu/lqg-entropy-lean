@@ -1,5 +1,19 @@
 # Lean progress
 
+## Stage 9 · 22 December 2026
+
+The ninth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps* gives an analytic proof of Theorem 14.13. [AnalyticProfile](AnalyticProfile.lean) implements the comparison from Lemma 14.14 and its use in Proposition 14.12. [Four examples](AnalyticProfileChecks.lean) test normalization, a derivative on a restricted level set, the first positive rate and the index shift.
+
+| Declaration | Conclusion | Inputs |
+| --- | --- | --- |
+| `center` | Centering the integral subtracts the level exactly | Positive rate and integrability |
+| `crossing` | Existence and separation of a crossing | Continuity, negative derivative at a fixed level, strict tail, positive weight and centered integral |
+| `step` | Strict gain at the next real rate | Integrability at both rates and the derivative and tail tests |
+| `down` | Every strict drop starts at or below the threshold | Apply the comparison at positive integer rates indexed by j + 1 |
+| `unique` | Unique simple zero with negative derivative | In addition, existence, continuity, the two weighted series, an above-level term, antitone slopes and strict cost |
+
+Both builds replayed 26 modules. The [report](verification.txt) has SHA-256 `cceb90735ea47693d83892bbec1cfb0b33da7f0f16e8a3f893b823d438bc8b3b`. The fresh directory reused the pinned dependency checkout and produced an identical report. See [current scope](MANUSCRIPT_REVIEW.md) before citing the result.
+
 ## Stage 8 · 21 December 2026
 
 The target is the sixth draft of *Entropy of Nested Loops on Quantum Disks and Random Planar Maps*. The TeX SHA-256 is `4b87ea1ff44f09af2916eb6d281fe5ec0dbc5daea4228d1809a216af65d2a3ab`. The [Lean report](verification.txt) has SHA-256 `6e234442db8310d716856f16f396315079bce1cd1f44655e430173dff2f1b779`. The paper's separate interval checker has SHA-256 `7a22ebdbf948888be1a03e0f52ad676edac6e1396b75f6c489e5ec2e65119761`. Lean does not import or trust that computation.

@@ -1,5 +1,14 @@
 # Open problems and formalization queue
 
+## Stage 9 · 22 December 2026
+
+* Prove the weighted Mellin inversion estimates, including the cancellation at coincident poles in Lemma 14.4.
+* Control the scaled difference after integration against the volume law in Lemma 14.6.
+* Instantiate the derivative and tail assumptions of [AnalyticProfile](AnalyticProfile.lean) from Appendix A and the profile bounds in Section 14.
+* Construct the weighted score and its derivative from the map split, including existence of a zero, then link its sign to the map coefficients.
+
+The interval work listed in earlier stages refers to an older argument.
+
 ## Stage 8 · 21 December 2026
 
 * The sixth draft proposes a computer-assisted proof of global uniqueness for the grouped model. Independently audit the elliptic continuation and directed interval bounds. Formalize those inputs before treating the full assertion as checked by Lean.
